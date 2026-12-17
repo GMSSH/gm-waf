@@ -1,0 +1,34 @@
+name: Bug Report / 问题反馈
+description: Report a bug, crash, or Nginx bridge issue in GM WAF / 上报 GM WAF 的程序缺陷、崩溃或 Nginx 桥接异常
+labels: ["bug"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: GM WAF Version / 版本号
+      description: Output of `gmwaf version`
+      placeholder: v0.3.0
+    validations:
+      required: true
+  - type: input
+    id: env
+    attributes:
+      label: OS & Nginx Environment / 系统与 Nginx 环境
+      placeholder: "Ubuntu 24.04 x86_64 · Nginx 1.24.0 (ngx_http_lua_module) · GMSSH App Center / Standalone systemd"
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the Bug / 问题描述
+      description: Clearly describe what happened and what you expected.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to Reproduce & Logs / 复现步骤与关键日志
+      description: Include `gmwaf waf-nginx-status` or `journalctl -u gmwaf -n 50` (redact sensitive IPs/tokens).
+      render: bash
+    validations:
+      required: true

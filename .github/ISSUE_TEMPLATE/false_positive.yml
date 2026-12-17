@@ -1,0 +1,34 @@
+name: False Positive Report / 业务误报反馈
+description: Report a legitimate HTTP request blocked by GM WAF / 上报正常业务请求被误拦截的样本，帮助优化默认规则
+labels: ["false-positive"]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: GM WAF Version & Paranoia Level / 版本与防护等级
+      placeholder: "v0.3.0 · PL1 Balanced"
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Triggered Rule ID & Category / 命中的规则 ID 与分类
+      description: Copy from Attack Logs detail drawer (e.g., `942100`, `sqli`).
+      placeholder: "Category: sqli · Rule ID: 942100"
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Application / CMS / Framework / 业务程序类型
+      placeholder: "WordPress 6.7 / Discuz / Next.js / Custom REST API"
+    validations:
+      required: true
+  - type: textarea
+    id: sample
+    attributes:
+      label: Sanitized Request Sample / 脱敏请求样本
+      description: Remove cookies, auth tokens, and real domain names before pasting.
+      render: http
+    validations:
+      required: true

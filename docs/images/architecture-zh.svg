@@ -1,0 +1,268 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" font-family="-apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Inter', sans-serif">
+  <defs>
+    <pattern id="dotGridZh" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="0.9" fill="#CBD5E1" opacity="0.55"/>
+    </pattern>
+    <filter id="cardShadowZh" x="-4%" y="-6%" width="108%" height="116%">
+      <feDropShadow dx="0" dy="2" stdDeviation="5" flood-color="#0F172A" flood-opacity="0.05"/>
+    </filter>
+    <filter id="pillShadowZh" x="-6%" y="-10%" width="112%" height="125%">
+      <feDropShadow dx="0" dy="1" stdDeviation="2.5" flood-color="#0F172A" flood-opacity="0.04"/>
+    </filter>
+    <marker id="arrSlateZh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#94A3B8"/>
+    </marker>
+    <marker id="arrBlueZh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#3B82F6"/>
+    </marker>
+    <marker id="arrGreenZh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#10B981"/>
+    </marker>
+    <marker id="arrIndigoZh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#4F46E5"/>
+    </marker>
+    <marker id="arrAmberZh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#D97706"/>
+    </marker>
+    <marker id="arrRoseZh" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#E11D48"/>
+    </marker>
+  </defs>
+
+  <!-- 纯白背景 + 极淡点阵 -->
+  <rect width="1200" height="680" rx="16" fill="#FFFFFF"/>
+  <rect width="1200" height="680" rx="16" fill="url(#dotGridZh)"/>
+  <rect x="0.5" y="0.5" width="1199" height="679" rx="16" fill="none" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- 顶栏 -->
+  <g transform="translate(36, 26)">
+    <rect x="0" y="2" width="28" height="28" rx="8" fill="#4F46E5"/>
+    <path d="M 14 8 L 21 11 V 16.5 C 21 20.4 17.9 23.2 14 24.5 C 10.1 23.2 7 20.4 7 16.5 V 11 Z" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"/>
+    <path d="M 11.2 16.2 L 13.2 18.2 L 17.2 13.8" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="38" y="22" fill="#0F172A" font-size="18" font-weight="700">GM WAF 系统架构</text>
+    <text x="206" y="21" fill="#64748B" font-size="12.5" font-weight="500">宿主机 Nginx 零拷贝直出 · Lua UDS 薄桥 · 纯 Go 检测引擎</text>
+
+    <g transform="translate(918, 4)">
+      <rect x="0" y="0" width="90" height="24" rx="12" fill="#ECFDF5" stroke="#A7F3D0"/>
+      <circle cx="13" cy="12" r="3.5" fill="#10B981"/>
+      <text x="23" y="16" fill="#047857" font-size="11" font-weight="600">免费社区版</text>
+
+      <rect x="98" y="0" width="112" height="24" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+      <text x="154" y="16" text-anchor="middle" fill="#4338CA" font-size="11" font-weight="600">v0.3.0 · 免 Docker</text>
+    </g>
+  </g>
+  <line x1="36" y1="68" x2="1164" y2="68" stroke="#F1F5F9" stroke-width="1.5"/>
+
+  <!-- ==================== 第一层：数据面 (y=92..232) ==================== -->
+  <!-- 入站流量 -->
+  <g transform="translate(36, 94)" filter="url(#cardShadowZh)">
+    <rect width="192" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="14" y="14" width="68" height="20" rx="6" fill="#EFF6FF"/>
+    <text x="48" y="28" text-anchor="middle" fill="#2563EB" font-size="10.5" font-weight="700">入站流量</text>
+    <text x="14" y="58" fill="#0F172A" font-size="14" font-weight="700">访客 / API / 扫描</text>
+    <text x="14" y="78" fill="#64748B" font-size="11.5">HTTP/1.1 · HTTP/2 · HTTPS</text>
+    <text x="14" y="96" fill="#64748B" font-size="11.5">TCP 80 / 443</text>
+    <rect x="14" y="106" width="164" height="18" rx="4" fill="#F8FAFC"/>
+    <text x="96" y="119" text-anchor="middle" fill="#475569" font-size="10" font-weight="500">支持 CDN / SLB 真实 IP</text>
+  </g>
+
+  <!-- 宿主机 Nginx -->
+  <g transform="translate(284, 86)" filter="url(#cardShadowZh)">
+    <rect width="632" height="150" rx="12" fill="#F8FAFC" stroke="#CBD5E1"/>
+    <circle cx="20" cy="22" r="4" fill="#10B981"/>
+    <text x="32" y="26" fill="#0F172A" font-size="12.5" font-weight="700">宿主机 Nginx</text>
+    <text x="122" y="26" fill="#64748B" font-size="11.5">零改动安装脚本</text>
+    <rect x="466" y="11" width="150" height="22" rx="11" fill="#ECFDF5" stroke="#A7F3D0"/>
+    <text x="541" y="26" text-anchor="middle" fill="#047857" font-size="10.5" font-weight="600">nginx -t 失败秒级回滚</text>
+
+    <!-- 静态直出 -->
+    <g transform="translate(16, 42)" filter="url(#pillShadowZh)">
+      <rect width="292" height="94" rx="9" fill="#FFFFFF" stroke="#D1FAE5" stroke-width="1.2"/>
+      <text x="14" y="23" fill="#059669" font-size="12" font-weight="700">静态零拷贝快路径</text>
+      <text x="14" y="42" fill="#475569" font-size="11">.css · .js · .png · .svg · .woff2 · .mp4</text>
+      <text x="14" y="59" fill="#64748B" font-size="10.5">绕过 WAF · 原生内核 sendfile() 直出</text>
+      <rect x="14" y="68" width="264" height="18" rx="5" fill="#ECFDF5"/>
+      <text x="146" y="81" text-anchor="middle" fill="#047857" font-size="10" font-weight="600">16,434 QPS · 平均 3.03 ms</text>
+    </g>
+
+    <!-- 动态薄桥 -->
+    <g transform="translate(324, 42)" filter="url(#pillShadowZh)">
+      <rect width="292" height="94" rx="9" fill="#FFFFFF" stroke="#C7D2FE" stroke-width="1.2"/>
+      <text x="14" y="23" fill="#4F46E5" font-size="12" font-weight="700">动态检测薄桥 (bridge.lua)</text>
+      <text x="14" y="42" fill="#475569" font-size="11">API · HTML · PHP · POST JSON / XML</text>
+      <text x="14" y="59" fill="#64748B" font-size="10.5">50 行零依赖 Lua · UDS 长连接池 (~0.2 ms)</text>
+      <rect x="14" y="68" width="264" height="18" rx="5" fill="#EEF2FF"/>
+      <text x="146" y="81" text-anchor="middle" fill="#4338CA" font-size="10" font-weight="600">50 ms 超时自动 Fail-Open</text>
+    </g>
+  </g>
+
+  <!-- 上游站点 -->
+  <g transform="translate(972, 94)" filter="url(#cardShadowZh)">
+    <rect width="192" height="134" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="14" y="14" width="68" height="20" rx="6" fill="#ECFDF5"/>
+    <text x="48" y="28" text-anchor="middle" fill="#059669" font-size="10.5" font-weight="700">上游业务</text>
+    <text x="14" y="58" fill="#0F172A" font-size="14" font-weight="700">源站应用</text>
+    <text x="14" y="78" fill="#64748B" font-size="11.5">PHP · Node · Go · Java</text>
+    <text x="14" y="96" fill="#64748B" font-size="11.5">Python · 静态站</text>
+    <rect x="14" y="106" width="164" height="18" rx="4" fill="#ECFDF5"/>
+    <text x="96" y="119" text-anchor="middle" fill="#047857" font-size="10" font-weight="600">仅放行合法请求</text>
+  </g>
+
+  <!-- ==================== 第二层：引擎核心 (y=290..520) ==================== -->
+  <!-- GMSSH 控制台 -->
+  <g transform="translate(36, 302)" filter="url(#cardShadowZh)">
+    <rect width="192" height="206" rx="12" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <rect x="14" y="14" width="58" height="20" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="43" y="28" text-anchor="middle" fill="#B45309" font-size="10.5" font-weight="700">控制面</text>
+    <text x="14" y="58" fill="#0F172A" font-size="13" font-weight="700">极目Linux桌面(GMSSH)</text>
+    <text x="14" y="77" fill="#64748B" font-size="11.5">Vue 3 + Naive UI</text>
+    <line x1="14" y1="90" x2="178" y2="90" stroke="#F1F5F9"/>
+    <text x="14" y="109" fill="#475569" font-size="11">· 不开额外公网管理口</text>
+    <text x="14" y="128" fill="#475569" font-size="11">· 免独立账号与登录</text>
+    <text x="14" y="147" fill="#475569" font-size="11">· SSH 通道 + GMAI CLI</text>
+    <rect x="14" y="164" width="164" height="28" rx="6" fill="#FFFBEB" stroke="#FDE68A"/>
+    <text x="96" y="177" text-anchor="middle" fill="#92400E" font-size="10" font-weight="700">run/control.sock (0600)</text>
+    <text x="96" y="188" text-anchor="middle" fill="#B45309" font-size="9.5">50+ 个 JSON-RPC 命令</text>
+  </g>
+
+  <!-- gmwaf 守护进程 -->
+  <g transform="translate(284, 290)" filter="url(#cardShadowZh)">
+    <rect width="880" height="230" rx="14" fill="#F8FAFC" stroke="#C7D2FE" stroke-width="1.4"/>
+    <circle cx="20" cy="24" r="4.5" fill="#4F46E5"/>
+    <text x="33" y="28" fill="#0F172A" font-size="13.5" font-weight="700">gmwaf 守护进程</text>
+    <text x="150" y="28" fill="#64748B" font-size="11.5">纯 Go · systemd · CPUWeight=80 · cgroup v2 自适应</text>
+    <rect x="742" y="12" width="122" height="22" rx="11" fill="#EEF2FF" stroke="#C7D2FE"/>
+    <text x="803" y="27" text-anchor="middle" fill="#4338CA" font-size="10.5" font-weight="600">&lt;1 ms 规则热更新</text>
+
+    <!-- 5 阶段流水线 -->
+    <g transform="translate(16, 48)">
+      <!-- S1 -->
+      <g filter="url(#pillShadowZh)">
+        <rect width="146" height="72" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="10" y="10" width="22" height="16" rx="4" fill="#EFF6FF"/>
+        <text x="21" y="21.5" text-anchor="middle" fill="#2563EB" font-size="10" font-weight="700">01</text>
+        <text x="38" y="22" fill="#0F172A" font-size="12" font-weight="700">白名单放行</text>
+        <text x="10" y="44" fill="#64748B" font-size="10.5">IP / CIDR / 路径</text>
+        <text x="10" y="60" fill="#94A3B8" font-size="10">防路径穿越绕过</text>
+      </g>
+      <line x1="146" y1="36" x2="168" y2="36" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrSlateZh)"/>
+
+      <!-- S2 -->
+      <g transform="translate(172, 0)" filter="url(#pillShadowZh)">
+        <rect width="148" height="72" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="10" y="10" width="22" height="16" rx="4" fill="#FEF2F2"/>
+        <text x="21" y="21.5" text-anchor="middle" fill="#DC2626" font-size="10" font-weight="700">02</text>
+        <text x="38" y="22" fill="#0F172A" font-size="12" font-weight="700">IP 与地区封禁</text>
+        <text x="10" y="44" fill="#64748B" font-size="10.5">黑名单 · 自动封禁</text>
+        <text x="10" y="60" fill="#94A3B8" font-size="10">离线 ip.dat ISO2</text>
+      </g>
+      <line x1="320" y1="36" x2="342" y2="36" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrSlateZh)"/>
+
+      <!-- S3 -->
+      <g transform="translate(346, 0)" filter="url(#pillShadowZh)">
+        <rect width="150" height="72" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="10" y="10" width="22" height="16" rx="4" fill="#FFFBEB"/>
+        <text x="21" y="21.5" text-anchor="middle" fill="#D97706" font-size="10" font-weight="700">03</text>
+        <text x="38" y="22" fill="#0F172A" font-size="12" font-weight="700">CC 与人机盾</text>
+        <text x="10" y="44" fill="#64748B" font-size="10.5">限流 · 5秒 JS 盾</text>
+        <text x="10" y="60" fill="#94A3B8" font-size="10">排队等待室</text>
+      </g>
+      <line x1="496" y1="36" x2="518" y2="36" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrSlateZh)"/>
+
+      <!-- S4 -->
+      <g transform="translate(522, 0)" filter="url(#pillShadowZh)">
+        <rect width="146" height="72" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+        <rect x="10" y="10" width="22" height="16" rx="4" fill="#ECFDF5"/>
+        <text x="21" y="21.5" text-anchor="middle" fill="#059669" font-size="10" font-weight="700">04</text>
+        <text x="38" y="22" fill="#0F172A" font-size="12" font-weight="700">自定义规则</text>
+        <text x="10" y="44" fill="#64748B" font-size="10.5">AND/OR 组合条件</text>
+        <text x="10" y="60" fill="#94A3B8" font-size="10">单站访问密码门</text>
+      </g>
+      <line x1="668" y1="36" x2="690" y2="36" stroke="#94A3B8" stroke-width="1.4" marker-end="url(#arrSlateZh)"/>
+
+      <!-- S5 -->
+      <g transform="translate(694, 0)" filter="url(#pillShadowZh)">
+        <rect width="154" height="72" rx="9" fill="#EEF2FF" stroke="#818CF8" stroke-width="1.4"/>
+        <rect x="10" y="10" width="22" height="16" rx="4" fill="#4F46E5"/>
+        <text x="21" y="21.5" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">05</text>
+        <text x="38" y="22" fill="#312E81" font-size="12" font-weight="700">深度检测</text>
+        <text x="10" y="44" fill="#4338CA" font-size="10.5" font-weight="600">CRS v4 + 语义引擎</text>
+        <text x="10" y="60" fill="#6366F1" font-size="10">17 类攻击 · 13 CVE</text>
+      </g>
+    </g>
+
+    <!-- 引擎底座模块 -->
+    <g transform="translate(16, 138)">
+      <rect width="204" height="76" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="12" y="22" fill="#0F172A" font-size="11.5" font-weight="700">SQLite WAL 双库</text>
+      <text x="12" y="41" fill="#64748B" font-size="10.5">配置/日志分离 · AES-GCM</text>
+      <text x="12" y="58" fill="#64748B" font-size="10.5">HMAC 审计链 · 50 份快照</text>
+
+      <rect x="215" width="204" height="76" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="227" y="22" fill="#0F172A" font-size="11.5" font-weight="700">规则缓存与 GeoIP</text>
+      <text x="227" y="41" fill="#64748B" font-size="10.5">规则编译缓存 + 毫秒级豁免</text>
+      <text x="227" y="58" fill="#64748B" font-size="10.5">本地 ip.dat · 零外网请求</text>
+
+      <rect x="430" width="204" height="76" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="442" y="22" fill="#0F172A" font-size="11.5" font-weight="700">生产安全护栏</text>
+      <text x="442" y="41" fill="#64748B" font-size="10.5">高负载自动降级保核心</text>
+      <text x="442" y="58" fill="#64748B" font-size="10.5">127.0.0.1 / ::1 双栈防自锁</text>
+
+      <rect x="645" width="203" height="76" rx="9" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <text x="657" y="22" fill="#0F172A" font-size="11.5" font-weight="700">异步合并持久化</text>
+      <text x="657" y="41" fill="#64748B" font-size="10.5">零热路径磁盘阻塞</text>
+      <text x="657" y="58" fill="#64748B" font-size="10.5">有界分片 CC 限流器</text>
+    </g>
+  </g>
+
+  <!-- ==================== 第三层：联动与集成 (y=566..652) ==================== -->
+  <g transform="translate(284, 566)" filter="url(#cardShadowZh)">
+    <!-- 宿主机防火墙 -->
+    <rect width="282" height="86" rx="11" fill="#FFFFFF" stroke="#FECDD3" stroke-width="1.2"/>
+    <circle cx="16" cy="22" r="4" fill="#E11D48"/>
+    <text x="27" y="26" fill="#0F172A" font-size="12" font-weight="700">L3/L4 宿主机防火墙联动</text>
+    <text x="16" y="47" fill="#475569" font-size="11">GM 主机防火墙 · iptables / ip6tables</text>
+    <text x="16" y="66" fill="#BE123C" font-size="10.5" font-weight="500">仅封 TCP 80,443 · 永不锁死 SSH 22</text>
+
+    <!-- 实时告警推送 -->
+    <rect x="299" width="282" height="86" rx="11" fill="#FFFFFF" stroke="#BFDBFE" stroke-width="1.2"/>
+    <circle cx="315" cy="22" r="4" fill="#2563EB"/>
+    <text x="326" y="26" fill="#0F172A" font-size="12" font-weight="700">实时告警推送</text>
+    <text x="315" y="47" fill="#475569" font-size="11">钉钉 · 企业微信 · 飞书 · HMAC</text>
+    <text x="315" y="66" fill="#64748B" font-size="10.5">高优先级队列 · 防 SSRF 校验</text>
+
+    <!-- 规则订阅 -->
+    <rect x="598" width="282" height="86" rx="11" fill="#FFFFFF" stroke="#A7F3D0" stroke-width="1.2"/>
+    <circle cx="614" cy="22" r="4" fill="#059669"/>
+    <text x="625" y="26" fill="#0F172A" font-size="12" font-weight="700">外部规则订阅</text>
+    <text x="614" y="47" fill="#475569" font-size="11">IP 黑名单 · CVE 补丁 · 自定义规则</text>
+    <text x="614" y="66" fill="#64748B" font-size="10.5">防 SSRF 加固 · 原子替换保护</text>
+  </g>
+
+  <!-- 左下实测徽章 -->
+  <g transform="translate(36, 566)" filter="url(#cardShadowZh)">
+    <rect width="192" height="86" rx="11" fill="#F8FAFC" stroke="#E2E8F0"/>
+    <text x="14" y="24" fill="#64748B" font-size="10.5" font-weight="700">BLAZEHTTP 实测</text>
+    <text x="14" y="47" fill="#0F172A" font-size="16" font-weight="700">84.50% <tspan fill="#64748B" font-size="11" font-weight="500">恶意检出率</tspan></text>
+    <text x="14" y="68" fill="#475569" font-size="10.5">12.89 ms 平均 · ~68 MB 待机</text>
+  </g>
+
+  <!-- ==================== 连线 ==================== -->
+  <line x1="228" y1="161" x2="278" y2="161" stroke="#3B82F6" stroke-width="2" marker-end="url(#arrBlueZh)"/>
+  <text x="253" y="152" text-anchor="middle" fill="#2563EB" font-size="10" font-weight="600">HTTP/S</text>
+
+  <line x1="916" y1="161" x2="966" y2="161" stroke="#10B981" stroke-width="2" marker-end="url(#arrGreenZh)"/>
+  <text x="941" y="152" text-anchor="middle" fill="#059669" font-size="10" font-weight="600">放行</text>
+
+  <line x1="754" y1="236" x2="754" y2="284" stroke="#4F46E5" stroke-width="2" marker-start="url(#arrIndigoZh)" marker-end="url(#arrIndigoZh)"/>
+  <rect x="766" y="246" width="220" height="30" rx="7" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="876" y="259" text-anchor="middle" fill="#3730A3" font-size="10" font-weight="700">run/inspect.sock (0660)</text>
+  <text x="876" y="271" text-anchor="middle" fill="#4F46E5" font-size="9.5">Token 鉴权 · 放行 / 403 / 5秒盾</text>
+
+  <line x1="228" y1="405" x2="278" y2="405" stroke="#D97706" stroke-width="2" marker-end="url(#arrAmberZh)"/>
+  <text x="253" y="396" text-anchor="middle" fill="#B45309" font-size="10" font-weight="600">UDS</text>
+
+  <line x1="425" y1="520" x2="425" y2="560" stroke="#E11D48" stroke-width="1.8" marker-end="url(#arrRoseZh)"/>
+  <line x1="724" y1="520" x2="724" y2="560" stroke="#3B82F6" stroke-width="1.8" marker-end="url(#arrBlueZh)"/>
+  <line x1="1023" y1="520" x2="1023" y2="560" stroke="#10B981" stroke-width="1.8" marker-start="url(#arrGreenZh)" marker-end="url(#arrGreenZh)"/>
+</svg>

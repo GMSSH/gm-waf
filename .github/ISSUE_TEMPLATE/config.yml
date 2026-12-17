@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private) / 安全漏洞私密上报
+    url: https://github.com/GMSSH/gm-waf/security/advisories/new
+    about: Report WAF bypasses or security issues privately (do not open a public issue). / 私密上报绕过或安全漏洞，切勿公开提交。
+  - name: GMSSH Main Repository / 极目Linux桌面(GMSSH) 主仓库
+    url: https://github.com/GMSSH/GMSSH
+    about: Issues or questions about GMSSH App Center & SSH workspace. / 关于极目Linux桌面(GMSSH) 应用中心与主程序的问题。

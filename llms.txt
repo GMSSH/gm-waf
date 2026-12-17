@@ -1,0 +1,35 @@
+# GM WAF
+
+> GM WAF (repository `GMSSH/gm-waf`, CLI `gmwaf`) is a free Web Application Firewall (WAF) for host Nginx on Linux—distributed as pre-built binaries (Free Community Edition) combining an OWASP CRS v4 compatible rule engine with a Go lexical/semantic engine, 13 built-in CVE virtual patches (including Next.js CVE-2025-29927), CC rate limiting / 5-second JS challenge / waiting room, and web-port-scoped (TCP 80,443) L3/L4 host firewall linkage with zero Docker dependency. Built by the GMSSH team (https://gmssh.com / https://gm.cn).
+
+## Key Facts
+- Edition & Distribution: Free Community Edition (all current core features free for personal and commercial use; pre-built binary distribution). This public GitHub repository hosts official docs, architecture diagrams, reproducible benchmarks, pre-built Releases, and community issue tracking.
+- GMSSH App Center Name: Web Firewall (WAF) (EN) / 网站防火墙 WAF (ZH)
+- Latest Version: v0.3.0 (2026-12-17)
+- Architecture: Host Nginx native sendfile() static fast path + 50-line zero-dependency bridge.lua over local Unix Domain Socket (run/inspect.sock, 50 ms Fail-Open) + pure Go systemd daemon with 50+ JSON-RPC CLI commands
+- BlazeHTTP v0.3.0 Benchmark (33,877 samples, 2026-12-17, 8 vCPU / 7.8 GiB, PL1 Balanced, -c 10, 2 runs): 84.50% detection rate (556/658), 0.68–0.69% false-positive rate (227–229/33,219), 99.02–99.03% overall accuracy, 12.89–12.92 ms average latency, ~68 MB idle RSS
+- Throughput (httpbench, c=50): 16,434 QPS static fast path (27,865 QPS WordPress ?ver= static bypass), 4,536 QPS dynamic full CRS + semantic inspection (+1.48 ms at c=10 vs WAF OFF), 4,373 QPS mixed 90% normal + 10% SQLi (2,629/2,629 = 100% blocked)
+- Protection Coverage: 17 independently configurable categories (SQLi, XSS, File Upload, SSRF, LFI, RCE, PHP, Java, Java Deserialization, SSTI, XXE, ASP/.NET, Node.js, CVE, Scanner, Session, HTTP Protocol) + 13 built-in CVE virtual patches (including Next.js CVE-2025-29927)
+- QA Verification (2026-12-17): 7/7 chaos self-healing scenarios PASS, 21/21 deep pipeline/IP-feed combo checks PASS, 21/21 real business & UI setting truth checks PASS, zero-bypass large JSON (>1 KB) pruning + GraphQL compatibility verified
+
+## Links
+- English README: README.md
+- Chinese README: README_ZH.md
+- Site Onboarding Guide: docs/ADD_SITE.md
+- Migration Guide (ModSecurity / Docker WAFs / Panel Lua WAFs): docs/MIGRATION.md
+- CLI & Automation API (50+ Actions): docs/CLI_API.md
+- Architecture Specification: docs/ARCHITECTURE.md
+- Protection Matrix (17 Categories): docs/protection-matrix.md
+- Built-in CVE Virtual Patches (13 Rules): docs/cve-patches.md
+- Benchmark Summary: docs/benchmark.md
+- Raw BlazeHTTP Benchmark Report: docs/BLAZEHTTP_BENCHMARK_REPORT.md
+- Testing & Verification Guide: docs/testing.md
+- Detection Verification Samples: docs/PAYLOADS.md
+- Extended FAQ & Troubleshooting: docs/FAQ.md
+- Security Policy: SECURITY.md
+- Binary License: LICENSE-COMMUNITY.md
+- Changelog: CHANGELOG.md
+- Third-Party Notices: THIRD-PARTY-NOTICES.md
+- GMSSH Main Repository: https://github.com/GMSSH/GMSSH
+- GMSSH Website (Global): https://gmssh.com
+- GMSSH Website (China / 极目Linux桌面): https://gm.cn
