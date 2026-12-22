@@ -2,7 +2,7 @@
 
 # GM WAF — Free Web Application Firewall for Host Nginx
 
-<p align="center"><a href="#9-license--security"><img src="https://img.shields.io/badge/Edition-Free%20Community-10b981.svg" alt="Free Community Edition" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Detection-84.50%25-6366f1.svg" alt="BlazeHTTP Detection 84.50%" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Avg%20Latency-12.89%20ms-0ea5e9.svg" alt="Avg Latency 12.89 ms" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Idle%20RSS-~68%20MB-14b8a6.svg" alt="Idle RSS ~68 MB" height="20" align="absmiddle"></a> <a href="#5-installation--deployment"><img src="https://img.shields.io/badge/Docker-Zero%20Required-3b82f6.svg" alt="Zero Docker Required" height="20" align="absmiddle"></a> <a href="https://discord.gg/dYTHnEVW"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2.svg?logo=discord&logoColor=white" alt="Join GMSSH Discord" height="20" align="absmiddle"></a> <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-v0.3.0%20(2026--12--17)-334155.svg" alt="Version v0.3.0" height="20" align="absmiddle"></a></p>
+<p align="center"><a href="#9-license--security"><img src="https://img.shields.io/badge/Edition-Free%20Community-10b981.svg" alt="Free Community Edition" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Detection-84.50%25-6366f1.svg" alt="BlazeHTTP Detection 84.50%" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Avg%20Latency-12.89%20ms-0ea5e9.svg" alt="Avg Latency 12.89 ms" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Idle%20RSS-~68%20MB-14b8a6.svg" alt="Idle RSS ~68 MB" height="20" align="absmiddle"></a> <a href="#5-installation--deployment"><img src="https://img.shields.io/badge/Docker-Zero%20Required-3b82f6.svg" alt="Zero Docker Required" height="20" align="absmiddle"></a> <a href="https://discord.gg/ZwjKdRG8en"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2.svg?logo=discord&logoColor=white" alt="Join GMSSH Discord" height="20" align="absmiddle"></a> <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-v0.3.0%20(2026--12--17)-334155.svg" alt="Version v0.3.0" height="20" align="absmiddle"></a></p>
 
 <p align="center"><strong>English</strong> · <a href="./README_ZH.md">简体中文</a></p>
 
@@ -12,7 +12,7 @@
 
 > **Distribution**: **Free Community Edition** — all core protection features in this release are free to use for personal and commercial sites (pre-built binary distribution). This repository hosts official documentation, architecture diagrams, reproducible BlazeHTTP benchmarks, pre-built Releases, and community issue tracking.
 >
-> **Official Links**: [GMSSH Website](https://gmssh.com) · [GMSSH Main Repo](https://github.com/GMSSH/GMSSH) · [Discord](https://discord.gg/dYTHnEVW) · [Docs Index](./docs/README.md) · [CLI API](./docs/CLI_API.md) · [Migration Guide](./docs/MIGRATION.md) · [Changelog](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-waf/releases) · [Security](./SECURITY.md) · *Last updated: 2026-12-17*
+> **Official Links**: [GMSSH Website](https://gmssh.com) · [GMSSH Main Repo](https://github.com/GMSSH/GMSSH) · [Discord](https://discord.gg/ZwjKdRG8en) · [Docs Index](./docs/README.md) · [CLI API](./docs/CLI_API.md) · [Migration Guide](./docs/MIGRATION.md) · [Changelog](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-waf/releases) · [Security](./SECURITY.md) · *Last updated: 2026-12-17*
 
 | Key Facts | Details |
 | :--- | :--- |
@@ -233,7 +233,7 @@ Run `gmwaf waf-simulate-attack --json '{"host":"your-domain"}'` or use the 10-ca
 - **License**: **Free Community Edition** — free to use for personal and commercial sites (pre-built binary distribution; see [LICENSE-COMMUNITY.md](./LICENSE-COMMUNITY.md)).
 - **Third-Party Notices**: Full list of open-source third-party libraries and their licenses (Apache-2.0, MIT, BSD-3-Clause, ISC) is documented in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
 - **Offline GeoIP**: `ip.dat` is not bundled; at runtime `gmwaf` loads `/opt/gm/waf/ip.dat` or `GMWAF_IP_DAT`.
-- **Community**: Join the **[GMSSH Discord](https://discord.gg/dYTHnEVW)** for Q&A, false-positive feedback, and feature requests.
+- **Community**: Join the **[GMSSH Discord](https://discord.gg/ZwjKdRG8en)** for Q&A, false-positive feedback, and feature requests.
 - **Security Reporting**: See [SECURITY.md](./SECURITY.md) or report vulnerabilities privately via [GitHub Security Advisories](https://github.com/GMSSH/gm-waf/security/advisories).
 - **Ecosystem**: Built by the team behind **[GMSSH](https://gmssh.com)** (*No Panel to Install. Just SSH.*) — star the main project at **[github.com/GMSSH/GMSSH](https://github.com/GMSSH/GMSSH)**.
 
