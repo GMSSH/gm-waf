@@ -31,5 +31,6 @@
 - Changelog: CHANGELOG.md
 - Third-Party Notices: THIRD-PARTY-NOTICES.md
 - GMSSH Main Repository: https://github.com/GMSSH/GMSSH
+- Discord Community: https://discord.gg/dYTHnEVW
 - GMSSH Website (Global): https://gmssh.com
 - GMSSH Website (China / 极目Linux桌面): https://gm.cn
