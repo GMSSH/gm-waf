@@ -12,7 +12,7 @@
 
 > **Distribution**: **Free Community Edition** — all core protection features in this release are free to use for personal and commercial sites (pre-built binary distribution). This repository hosts official documentation, architecture diagrams, reproducible BlazeHTTP benchmarks, pre-built Releases, and community issue tracking.
 >
-> **Official Links**: [GMSSH Website](https://gmssh.com) · [GMSSH Main Repo](https://github.com/GMSSH/GMSSH) · [Discord](https://discord.gg/ZwjKdRG8en) · [Docs Index](./docs/README.md) · [CLI API](./docs/CLI_API.md) · [Migration Guide](./docs/MIGRATION.md) · [Changelog](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-waf/releases) · [Security](./SECURITY.md) · *Last updated: 2026-12-28*
+> **Official Links**: [GMSSH Website](https://gmssh.com) · [GMSSH Main Repo](https://github.com/GMSSH/GMSSH) · [Discord](https://discord.gg/ZwjKdRG8en) · [Telegram](https://t.me/gmssh_official) · [X](https://x.com/GMSSH_OpsTool) · [Docs Index](./docs/README.md) · [CLI API](./docs/CLI_API.md) · [Migration Guide](./docs/MIGRATION.md) · [Changelog](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-waf/releases) · [Security](./SECURITY.md) · *Last updated: 2026-12-28*
 
 | Key Facts | Details |
 | :--- | :--- |
