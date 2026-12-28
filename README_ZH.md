@@ -2,7 +2,7 @@
 
 # GM WAF —— 面向宿主机 Nginx 的免费 Web 应用防火墙（WAF）
 
-<p align="center"><a href="#9-许可声明与安全反馈"><img src="https://img.shields.io/badge/版本定位-免费社区版-10b981.svg" alt="免费社区版" height="20" align="absmiddle"></a> <a href="#3-性能实测blazehttp-33877-样本基准"><img src="https://img.shields.io/badge/检出率-84.50%25-6366f1.svg" alt="BlazeHTTP 检出率 84.50%" height="20" align="absmiddle"></a> <a href="#3-性能实测blazehttp-33877-样本基准"><img src="https://img.shields.io/badge/平均耗时-12.89%20ms-0ea5e9.svg" alt="平均耗时 12.89 ms" height="20" align="absmiddle"></a> <a href="#3-性能实测blazehttp-33877-样本基准"><img src="https://img.shields.io/badge/待机内存-~68%20MB-14b8a6.svg" alt="待机内存 ~68 MB" height="20" align="absmiddle"></a> <a href="#5-安装部署极目linux桌面gmssh-应用中心--独立二进制"><img src="https://img.shields.io/badge/Docker-无需依赖-3b82f6.svg" alt="无需 Docker" height="20" align="absmiddle"></a> <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v0.3.0%20(2026--12--17)-334155.svg" alt="版本 v0.3.0" height="20" align="absmiddle"></a></p>
+<p align="center"><a href="#9-许可声明与安全反馈"><img src="https://img.shields.io/badge/版本定位-免费社区版-10b981.svg" alt="免费社区版" height="20" align="absmiddle"></a> <a href="#3-性能实测blazehttp-33877-样本基准"><img src="https://img.shields.io/badge/检出率-86.93%25-6366f1.svg" alt="BlazeHTTP 检出率 86.93%" height="20" align="absmiddle"></a> <a href="#3-性能实测blazehttp-33877-样本基准"><img src="https://img.shields.io/badge/平均耗时-9.37%20ms-0ea5e9.svg" alt="平均耗时 9.37 ms" height="20" align="absmiddle"></a> <a href="#3-性能实测blazehttp-33877-样本基准"><img src="https://img.shields.io/badge/压测峰值-160%20MB-14b8a6.svg" alt="压测峰值 160 MB" height="20" align="absmiddle"></a> <a href="#5-安装部署极目linux桌面gmssh-应用中心--独立二进制"><img src="https://img.shields.io/badge/Docker-无需依赖-3b82f6.svg" alt="无需 Docker" height="20" align="absmiddle"></a> <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/版本-v0.4.0%20(2026--12--28)-334155.svg" alt="版本 v0.4.0" height="20" align="absmiddle"></a></p>
 
 <p align="center"><a href="./README.md">English</a> · <strong>简体中文</strong></p>
 
@@ -12,15 +12,15 @@
 
 > **发布模式**：**免费社区版**（当前全量核心防护功能面向个人与商业站点免费使用，采用预编译二进制分发）。本 GitHub 仓库用于发布官方文档、架构图、可复现的 BlazeHTTP 评测报告、预编译 Releases 与社区问题反馈。
 >
-> **官方入口**：[极目Linux桌面(GMSSH) 官网](https://gm.cn) · [GMSSH 主仓库](https://github.com/GMSSH/GMSSH) · [官方文档](https://doc.gm.cn/zh/guide/features-waf) · [文档索引](./docs/README.md) · [CLI 与 API](./docs/CLI_API.md) · [迁移指南](./docs/MIGRATION.md) · [更新日志](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-waf/releases) · [安全反馈](./SECURITY.md) · *最近更新：2026-12-17*
+> **官方入口**：[极目Linux桌面(GMSSH) 官网](https://gm.cn) · [GMSSH 主仓库](https://github.com/GMSSH/GMSSH) · [官方文档](https://doc.gm.cn/zh/guide/features-waf) · [文档索引](./docs/README.md) · [CLI 与 API](./docs/CLI_API.md) · [迁移指南](./docs/MIGRATION.md) · [更新日志](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-waf/releases) · [安全反馈](./SECURITY.md) · *最近更新：2026-12-28*
 
 | 关键事实 | 说明 |
 | :--- | :--- |
 | **版本与授权** | **免费社区版**（当前全量核心功能免费使用，个人/商业通用） |
 | **部署形态** | 预编译纯 Go 单二进制（`systemd`），附着宿主机 Nginx，**无需 Docker** |
-| **BlazeHTTP v0.3.0（33,877 样本）** | **检出率 84.50%** · **误报率 0.68–0.69%** · **平均 12.89–12.92 ms**（PL1, `-c 10`, 两轮实测） |
-| **内存占用** | **待机 ~68 MB RSS**（33,877 样本压测峰值 188–384 MB） |
-| **测试口径** | `2026-12-17` · 8 vCPU / 7.8 GiB · Ubuntu 6.8 · [完整评测](./docs/benchmark.md) |
+| **BlazeHTTP v0.3.0（33,877 样本）** | **检出率 86.93%**（`572/658`）· **误报率 0.69%**（`229/33,219`）· **准确率 99.07%** · **平均 9.37–9.38 ms**（PL1, `-c 10`, 两轮实测） |
+| **内存占用** | **待机 ~71 MB RSS**（33,877 全样本 PL1 压测峰值 **159.5–164.4 MB**，较 `v0.3.0` 直降 **54–57%**） |
+| **测试口径** | `2026-12-28` · 8 vCPU / 7.8 GiB · Ubuntu 6.8 · `gmwaf v0.4.0` · [完整评测](./docs/benchmark.md) |
 
 ---
 
@@ -40,11 +40,11 @@
 
 | 能力维度 | 工程实现 |
 | :--- | :--- |
-| **静态直出 + 50 行 Lua 薄桥** | 静态文件绕过 WAF 走原生 Nginx `sendfile()`（`16,434 QPS`；WordPress `?ver=` 静态直通 `27,865 QPS`）；内置 `try_files`/SPA 内部重定向去重防止重复计数；动态请求经本机 `run/inspect.sock`（`~0.2 ms`）送检，支持 `50 ms` 自动 Fail-Open 与零字节 TCP `444` 静默断连。 |
-| **5 阶段可视化流水线（`<1 ms` 热更新）** | 支持调整 `白名单 → IP/地区封禁 (ip.dat) → CC / 5秒 JS 盾 / 排队室 → 自定义组合规则 (AND/OR + 访问密码门) → 深度引擎 (OWASP CRS v4 + 语义 + 13 CVE)` 顺序；内置大 JSON（`>1 KB`）零绕过惰性剪枝、原生 GraphQL 兼容与 CMS 富文本防误报优化。 |
-| **生产安全护栏与混沌自愈** | 写 Nginx 配置前自动备份并执行 `nginx -t`（失败自动回滚）；支持桥接漂移检测与一键自愈（通过 7 场景终端破坏混沌实测）、二进制升级无感自动重启、`127.0.0.1` / `::1` 双栈防自锁、紧急防护控制面豁免、高负载自动降级，以及**仅封 TCP `80,443`、不触碰 SSH 22** 的宿主机防火墙联动。 |
+| **静态直出 + 50 行 Lua 薄桥** | 静态文件绕过 WAF 走原生 Nginx `sendfile()`（4 KB JS 实测 `66,551 QPS`；WordPress `?ver=` 静态直通 `65,210 QPS`）；内置 `try_files`/SPA 内部重定向去重防止重复计数；动态请求经本机 `run/inspect.sock`（`~0.2 ms`）送检，支持 `50 ms` 自动 Fail-Open 与零字节 TCP `444` 静默断连。 |
+| **5 阶段可视化流水线（`<1 ms` 热更新）** | 支持调整 `白名单 → IP/地区封禁（混合 IPinfo Lite + ip2region）→ CC / 5秒 JS 盾 / 排队室 → 自定义组合规则 (AND/OR + 访问密码门) → 深度引擎 (OWASP CRS v4 + 语义 + 13 CVE)` 顺序；内置 **LLM 推理网关智能识别与一键防误报**、大 JSON（`>1 KB`）零绕过惰性剪枝、原生 GraphQL 兼容与 CJK UTF-8 / Markdown / CMS 富文本防误报优化。 |
+| **生产安全护栏与混沌自愈** | 写 Nginx 配置前自动备份并执行 `nginx -t`（失败自动回滚）；支持桥接漂移检测与一键自愈（通过 7 场景终端破坏混沌实测）、二进制升级无感自动重启、`127.0.0.1`/`::1` 双栈与 OfficeGuard NAT 防误封、紧急防护控制面豁免、高负载自动降级，以及**仅封 TCP `80,443`（带 `GM-WAF` 注释）、绝不触碰 SSH 22** 的宿主机防火墙联动。 |
 | **无额外暴露面** | 不开放公网管理端口、无需独立账号登录；控制面经 [极目Linux桌面(GMSSH)](https://gm.cn) SSH 通道或本地 `0600` 权限 `run/control.sock` 操作。 |
-| **审计、快照与告警** | AES-GCM 密钥加密、**HMAC-SHA256 防篡改审计链**、50 份原子配置快照一键回滚、高优先级告警推送（钉钉 / 企业微信 / 飞书 / 通用 HMAC）与防 SSRF 外部规则订阅。 |
+| **审计、订阅与告警** | AES-GCM 密钥加密、**HMAC-SHA256 防篡改审计链**、50 份原子配置快照一键回滚、百万级日志查询优化与零 `SQLITE_BUSY`、高优先级告警推送（钉钉 / 企业微信 / 飞书 / 通用 HMAC）与防 SSRF 外部**黑白名单 IP / 规则订阅**（支持 Bearer Token 与 ETag `304`）。 |
 
 ### 防护能力：17 类攻击 + 13 条 CVE 虚拟补丁
 
@@ -60,36 +60,37 @@ GM WAF 内置 **17 类可独立开关（拦截 / 观察 / 关闭）的防护分�
 
 ## 3. 性能实测：BlazeHTTP 33,877 样本基准
 
-**一句话结论**：在 `2026-12-17` 官方未修改 **33,877 样本 `chaitin/blazehttp v0.3.0`** 连续两轮复现实测中，GM WAF PL1 均衡模式达到 **84.50% 检出率**（`556/658`）、**0.68–0.69% 误报率**（`227–229/33,219`）、**99.02–99.03% 综合准确率**与 **12.89–12.92 ms 平均耗时**且 `0` 错误；`httpbench`（`c=50`）实测静态直出 **16,434 QPS**（WordPress `?ver=` 静态直通 **27,865 QPS**）、动态全量深度检测 **4,536 QPS**、90% 正常 + 10% SQLi 混合流 **4,373 QPS** 且 **2,629/2,629（100%）** SQLi 拦截（`nr_throttled = 0`、`memory.events high = 0`）。
+**一句话结论**：在 `2026-12-28` 官方未修改 **33,877 样本 `chaitin/blazehttp v0.3.0`** 连续两轮复现实测中，`gmwaf v0.4.0` PL1 均衡模式稳定锁定 **86.93% 检出率**（`572/658`，较 `v0.3.0` 提升 `+2.43%`）、**0.69% 误报率**（`229/33,219`）、**99.07% 综合准确率**与 **9.37–9.38 ms 平均耗时**（提速 `27%`、`1,037 req/s`），峰值内存直降至 **159.5–164.4 MB**（较 `v0.3.0` 下降 `54–57%`）且 `0` 错误；`httpbench`（`c=50`，11 组共 134 万次请求 `0` 错误）实测静态直出 **66,551 QPS**（WordPress `?ver=` 直通 **65,210 QPS**）、动态全量深度检测 **4,703 QPS**、2 KB 大 JSON POST **3,956 QPS**、90% 正常 + 10% SQLi 混合流 **4,596 QPS** 且 **2,765/2,765（100%）** SQLi 拦截（`nr_throttled = 0`、`memory.events high = 0`）。
 
 | 测试项 / 场景 | 并发 | 核心结果 | 平均延迟 | 峰值 / 待机 RSS |
 | :--- | :---: | :--- | :---: | :---: |
-| **BlazeHTTP v0.3.0 — PL1 均衡**（两轮） | 10 | **84.50%** 检出 · **0.68–0.69%** 误报 · **99.02–99.03%** 综合准确 | **12.89–12.92 ms** | 349–384 / ~68 MB |
-| **BlazeHTTP v0.3.0 — PL2 严格** | 10 | **94.22%** 检出 · 32.51% 误报 | 24.08 ms | 543.9 / ~68 MB |
-| **httpbench — 静态直出** (`/static/app.js`) | 50 | **16,434 QPS**（WordPress `?ver=` 直通 **27,865 QPS**，0 错误） | **3.03 ms** | 194.4 MB |
-| **httpbench — 动态 API**（全量 CRS + 语义） | 50 | **4,536 QPS**（0 错误；`c=10` 同接口较 WAF OFF 仅增 `+1.48 ms`） | **10.99 ms** | 239.5 MB |
-| **httpbench — 混合流 90% 正常 + 10% SQLi** | 50 | **4,373 QPS** · **100% SQLi 拦截**（2,629/2,629） | **11.40 ms** | 252.9 MB |
-| **三轮全量功能、混沌自愈与真实业务核验** | 真机闭环 | **7/7** 混沌破坏自愈 · **21/21** 深度组合/IP 订阅 · **21/21** 真实业务与页面开关生效全部 PASS | — | `0` 竞态缺陷 |
+| **BlazeHTTP v0.3.0 — PL1 均衡**（两轮） | 10 | **86.93%** 检出（`572/658`）· **0.69%** 误报（`229`）· **99.07%** 综合准确 | **9.37–9.38 ms** | **159.5–164.4** / ~71 MB |
+| **BlazeHTTP v0.3.0 — PL2 严格** | 10 | **94.68%** 检出（`623/658`）· 32.73% 误报 | **16.40 ms** | **240.5** / ~71 MB |
+| **BlazeHTTP v0.3.0 — PL3 最高防护** | 10 | **95.29%** 检出（`627/658`）· 33.50% 误报 | **18.72 ms** | **303.1** / ~71 MB |
+| **httpbench — 静态直出** (`/static/app.js`, 4 KB) | 50 | **66,551 QPS**（WordPress `?ver=` 直通 **65,210 QPS**，0 错误） | **0.70 ms** | 231.6 MB *（零增长）* |
+| **httpbench — 动态 API**（全量 CRS + 语义） | 50 | **4,703 QPS**（0 错误；`c=10` 同接口较 WAF OFF 仅增 `+1.71 ms`） | **10.60 ms** | 292.5 MB |
+| **httpbench — 混合流 90% 正常 + 10% SQLi** | 50 | **4,596 QPS** · **100% SQLi 拦截**（`2,765/2,765`，0 错误） | **10.83 ms** | 290.4 MB |
+| **httpbench — 大 JSON POST（2 KB）** | 50 | **3,956 QPS**（零绕过 `>1 KB` 惰性剪枝加速，0 错误） | **12.60 ms** | 343.7 MB |
 
-> **测试环境与来源**：`2026-12-17`，8 vCPU Intel Xeon Gold 6148 / 7.8 GiB RAM / Ubuntu 6.8，完整在线链路 `Nginx 1.24.0 → bridge.lua → inspect.sock → gmwaf`，`chaitin/blazehttp v0.3.0`（`SHA-256: 808e6897...2ecd288`）。  
+> **测试环境与来源**：`2026-12-28`，8 vCPU Intel Xeon Gold 6148 / 7.8 GiB RAM / Ubuntu 6.8，完整在线链路 `Nginx 1.24.0 → bridge.lua → inspect.sock → gmwaf v0.4.0`（`SHA-256: 8dc6f42f...564902f9`），`chaitin/blazehttp v0.3.0`（`SHA-256: 808e6897...2ecd288`），`nr_throttled = 0`、`memory.events high = 0`。  
 > → 完整矩阵、P50/P95/P99 尾延迟与复现脚本：**[docs/benchmark.md](./docs/benchmark.md)** · **[原始报告](./docs/BLAZEHTTP_BENCHMARK_REPORT.md)**
 
 ---
 
 ## 4. 架构与公开基准对比参考
 
-**一句话结论**：相比传统 Nginx C 模块 WAF（如 ModSecurity CRS PL1）和常见容器化反向代理 WAF，GM WAF 以单二进制 `systemd` 形态直接附着宿主机 Nginx（**待机 ~68 MB**、**免 Docker**、**无额外公网管理端口**），在 33,877 样本 BlazeHTTP v0.3.0 实测中录得 **84.50% 检出率**、**0.68–0.69% 误报率**与 **12.89–12.92 ms 平均耗时**。欢迎使用 [`benchmarks/run_blazehttp.sh`](./benchmarks/run_blazehttp.sh) 在同机环境独立盲测验证。
+**一句话结论**：相比传统 Nginx C 模块 WAF（如 ModSecurity CRS PL1）和常见容器化反向代理 WAF，GM WAF 以单二进制 `systemd` 形态直接附着宿主机 Nginx（**待机 ~71 MB**、**全样本 PL1 压测峰值仅 ~160 MB**、**免 Docker**、**无额外公网管理端口**），在 33,877 样本 BlazeHTTP v0.3.0 实测中录得 **86.93% 检出率**、**0.69% 误报率**与 **9.37–9.38 ms 平均耗时**。欢迎使用 [`benchmarks/run_blazehttp.sh`](./benchmarks/run_blazehttp.sh) 在同机环境独立盲测验证。
 
-| 对比维度 | ModSecurity (CRS PL1)\* | 常见容器化反向代理 WAF（典型） | **GM WAF (PL1, `-c 10`)** |
+| 对比维度 | ModSecurity (CRS PL1)\* | 常见容器化反向代理 WAF（典型） | **GM WAF v0.4.0 (PL1, `-c 10`)** |
 | :--- | :---: | :---: | :---: |
 | **部署形态** | Nginx C 模块（`nginx.conf`） | 多容器 Docker 反代集群 | **纯 Go 单二进制（`systemd`）+ 50 行 Lua 桥** |
 | **是否依赖 Docker** | 否 | 是 | **否** |
-| **常驻内存 (RSS)** | ~300–500 MB | 2–4 GB | **待机 ~68 MB** *（满载 188–384 MB）* |
-| **静态资源路径** | 经过模块钩子处理 | 经容器多一层网络转发 | **绕过 WAF 原生 `sendfile()` 直出**（`16,434 QPS`） |
+| **常驻内存 (RSS)** | ~300–500 MB | 2–4 GB | **待机 ~71 MB** *（PL1 全样本峰值 160–164 MB）* |
+| **静态资源路径** | 经过模块钩子处理 | 经容器多一层网络转发 | **绕过 WAF 原生 `sendfile()` 直出**（`66,551 QPS`） |
 | **公网管理暴露面** | 无（纯命令行配置） | 需开放独立 Web 管理端口 | **无公网端口**（本地 `0600` UDS / GMSSH SSH 通道） |
-| **BlazeHTTP 恶意检出率** | 69.74%\* | 视具体引擎与档位而定 | **84.50%** *（556 / 658）* |
-| **BlazeHTTP 误报率** | 17.58%\* | 视具体引擎与档位而定 | **0.68–0.69%** *（227–229 / 33,219）* |
-| **BlazeHTTP 平均耗时** | 31.15 ms\* | 视硬件与容器网络而定 | **12.89–12.92 ms** |
+| **BlazeHTTP 恶意检出率** | 69.74%\* | 视具体引擎与档位而定 | **86.93%** *（572 / 658）* |
+| **BlazeHTTP 误报率** | 17.58%\* | 视具体引擎与档位而定 | **0.69%** *（229 / 33,219）* |
+| **BlazeHTTP 平均耗时** | 31.15 ms\* | 视硬件与容器网络而定 | **9.37–9.38 ms** |
 | **当前版本授权** | 免费（开源） | 常见社区版 / 付费版分级 | **免费社区版（全量核心功能免费）** |
 
 > **口径声明**：\*ModSecurity (CRS PL1) 数据引自公开 BlazeHTTP 基准报告（硬件与样本数存在差异：`33,669` vs `33,877`），仅作量级参考、不作跨硬件直接排位。GM WAF 实测时关闭了 CC 与自动封禁以避免同源压测干扰规则准确率。
@@ -137,13 +138,13 @@ gmwaf waf-sites-sync
 当前发布的**免费社区版**完整包含全部核心防护能力（17 类防护、13 条 CVE 虚拟补丁、CC / 5 秒盾 / 排队室、组合规则、实时告警推送、HMAC 审计链与宿主机防火墙联动），个人与商业站点均可免费使用，无强制登录与数据上报。发行形态为预编译静态二进制；所用第三方开源组件均严格遵循对应许可协议，完整声明见 [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md)。
 
 **需要 Docker 吗？**  
-不需要。纯 Go 静态单二进制，由 `systemd` 托管（待机 ~68 MB RSS），直接附着宿主机现有 Nginx。
+不需要。纯 Go 静态单二进制，由 `systemd` 托管（待机 ~71 MB RSS，全样本 PL1 压测峰值仅 ~160 MB），直接附着宿主机现有 Nginx。
 
 **会不会拖慢网站？**  
-静态资源不经过 WAF（由宿主机 Nginx 原生 `sendfile()` 直出，实测 `16,434 QPS`；WordPress `?ver=` 静态直通 `27,865 QPS`）；动态请求经本地 Unix Socket（`~0.2 ms`）送检，50 ms 超时自动放行；33,877 样本 BlazeHTTP 实测平均耗时 `12.89–12.92 ms`（`-c 10`）。
+静态资源不经过 WAF（由宿主机 Nginx 原生 `sendfile()` 直出，4 KB JS 实测 `66,551 QPS`；WordPress `?ver=` 静态直通 `65,210 QPS`）；动态请求经本地 Unix Socket（`~0.2 ms`）送检，50 ms 超时自动放行；33,877 样本 BlazeHTTP 实测平均耗时 `9.37–9.38 ms`（`-c 10`）。
 
 **和 ModSecurity 或容器化 WAF 怎么比？**  
-见 [第 4 节对比表](#4-架构与公开基准对比参考)。GM WAF 无需 Docker、待机仅 ~68 MB 且不开放公网管理端口，在 BlazeHTTP v0.3.0 本机实测录得 84.50% 检出率、0.68–0.69% 误报率与 12.89–12.92 ms 平均耗时，欢迎使用仓库脚本在同机环境自行复测对比。
+见 [第 4 节对比表](#4-架构与公开基准对比参考)。GM WAF 无需 Docker、待机仅 ~71 MB（满载压测峰值仅 ~160 MB）且不开放公网管理端口，在 BlazeHTTP v0.3.0 本机实测录得 86.93% 检出率、0.69% 误报率与 9.37–9.38 ms 平均耗时，欢迎使用仓库脚本在同机环境自行复测对比。
 
 **接入后会把 Nginx 搞挂或锁死 SSH 22 端口吗？**  
 不会。写入 Nginx 前自动备份并校验 `nginx -t`，失败自动回滚；内置 `127.0.0.1` / `::1` 双栈防自锁；L3/L4 宿主机防火墙联动仅封禁 TCP `80,443` Web 端口，绝不触碰 SSH 22。

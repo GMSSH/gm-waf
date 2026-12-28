@@ -5,12 +5,12 @@
 ## Key Facts
 - Edition & Distribution: Free Community Edition (all current core features free for personal and commercial use; pre-built binary distribution). This public GitHub repository hosts official docs, architecture diagrams, reproducible benchmarks, pre-built Releases, and community issue tracking.
 - GMSSH App Center Name: Web Firewall (WAF) (EN) / 网站防火墙 WAF (ZH)
-- Latest Version: v0.3.0 (2026-12-17)
+- Latest Version: v0.4.0 (2026-12-28)
 - Architecture: Host Nginx native sendfile() static fast path + 50-line zero-dependency bridge.lua over local Unix Domain Socket (run/inspect.sock, 50 ms Fail-Open) + pure Go systemd daemon with 50+ JSON-RPC CLI commands
-- BlazeHTTP v0.3.0 Benchmark (33,877 samples, 2026-12-17, 8 vCPU / 7.8 GiB, PL1 Balanced, -c 10, 2 runs): 84.50% detection rate (556/658), 0.68–0.69% false-positive rate (227–229/33,219), 99.02–99.03% overall accuracy, 12.89–12.92 ms average latency, ~68 MB idle RSS
-- Throughput (httpbench, c=50): 16,434 QPS static fast path (27,865 QPS WordPress ?ver= static bypass), 4,536 QPS dynamic full CRS + semantic inspection (+1.48 ms at c=10 vs WAF OFF), 4,373 QPS mixed 90% normal + 10% SQLi (2,629/2,629 = 100% blocked)
-- Protection Coverage: 17 independently configurable categories (SQLi, XSS, File Upload, SSRF, LFI, RCE, PHP, Java, Java Deserialization, SSTI, XXE, ASP/.NET, Node.js, CVE, Scanner, Session, HTTP Protocol) + 13 built-in CVE virtual patches (including Next.js CVE-2025-29927)
-- QA Verification (2026-12-17): 7/7 chaos self-healing scenarios PASS, 21/21 deep pipeline/IP-feed combo checks PASS, 21/21 real business & UI setting truth checks PASS, zero-bypass large JSON (>1 KB) pruning + GraphQL compatibility verified
+- BlazeHTTP v0.3.0 Benchmark (33,877 samples, 2026-12-28, 8 vCPU / 7.8 GiB, Ubuntu 6.8, live Nginx 1.24.0 + gmwaf v0.4.0, PL1 Balanced, -c 10, 2 runs): 86.93% detection rate (572/658), 0.69% false-positive rate (229/33,219), 99.07% overall accuracy, 9.37–9.38 ms average latency, ~71 MB idle RSS, 159.5–164.4 MB full-load peak RSS (PL2 Strict: 94.68% / 16.40 ms / 240.5 MB; PL3 Paranoid: 95.29% / 18.72 ms / 303.1 MB)
+- Throughput (httpbench, c=50, 1.34M requests, 0 errors, nr_throttled=0, memory.events high=0): 66,551 QPS static fast path (4 KB JS; 65,210 QPS WordPress ?ver= static bypass), 4,703 QPS dynamic full CRS + semantic inspection (+1.71 ms at c=10 vs WAF OFF), 4,596 QPS mixed 90% normal + 10% SQLi (2,765/2,765 = 100% blocked), 3,956 QPS 2 KB large JSON POST
+- Protection Coverage: 17 independently configurable categories (SQLi, XSS, File Upload, SSRF, LFI, RCE, PHP, Java, Java Deserialization, SSTI, XXE, ASP/.NET, Node.js, CVE, Scanner, Session, HTTP Protocol) + 13 built-in CVE virtual patches (including Next.js CVE-2025-29927) + LLM inference gateway smart advisory & 1-click anti-FP + IP allowlist/blocklist feeds (Bearer + ETag 304) + hybrid offline GeoIP (IPinfo Lite + ip2region)
+- QA Verification: `go test -race -count=1 ./...` 7/7 packages PASS, 7/7 chaos self-healing scenarios PASS, 21/21 deep pipeline/IP-feed combo checks PASS, 21/21 real business & UI setting truth checks PASS
 
 ## Links
 - English README: README.md

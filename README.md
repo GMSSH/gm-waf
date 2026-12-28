@@ -2,7 +2,7 @@
 
 # GM WAF — Free Web Application Firewall for Host Nginx
 
-<p align="center"><a href="#9-license--security"><img src="https://img.shields.io/badge/Edition-Free%20Community-10b981.svg" alt="Free Community Edition" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Detection-84.50%25-6366f1.svg" alt="BlazeHTTP Detection 84.50%" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Avg%20Latency-12.89%20ms-0ea5e9.svg" alt="Avg Latency 12.89 ms" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Idle%20RSS-~68%20MB-14b8a6.svg" alt="Idle RSS ~68 MB" height="20" align="absmiddle"></a> <a href="#5-installation--deployment"><img src="https://img.shields.io/badge/Docker-Zero%20Required-3b82f6.svg" alt="Zero Docker Required" height="20" align="absmiddle"></a> <a href="https://discord.gg/ZwjKdRG8en"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2.svg?logo=discord&logoColor=white" alt="Join GMSSH Discord" height="20" align="absmiddle"></a> <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-v0.3.0%20(2026--12--17)-334155.svg" alt="Version v0.3.0" height="20" align="absmiddle"></a></p>
+<p align="center"><a href="#9-license--security"><img src="https://img.shields.io/badge/Edition-Free%20Community-10b981.svg" alt="Free Community Edition" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Detection-86.93%25-6366f1.svg" alt="BlazeHTTP Detection 86.93%" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Avg%20Latency-9.37%20ms-0ea5e9.svg" alt="Avg Latency 9.37 ms" height="20" align="absmiddle"></a> <a href="#3-benchmarks-33877-sample-blazehttp-results"><img src="https://img.shields.io/badge/Peak%20RSS-160%20MB-14b8a6.svg" alt="BlazeHTTP Peak RSS 160 MB" height="20" align="absmiddle"></a> <a href="#5-installation--deployment"><img src="https://img.shields.io/badge/Docker-Zero%20Required-3b82f6.svg" alt="Zero Docker Required" height="20" align="absmiddle"></a> <a href="https://discord.gg/ZwjKdRG8en"><img src="https://img.shields.io/badge/Discord-Join%20Community-5865F2.svg?logo=discord&logoColor=white" alt="Join GMSSH Discord" height="20" align="absmiddle"></a> <a href="./CHANGELOG.md"><img src="https://img.shields.io/badge/Version-v0.4.0%20(2026--12--28)-334155.svg" alt="Version v0.4.0" height="20" align="absmiddle"></a></p>
 
 <p align="center"><strong>English</strong> · <a href="./README_ZH.md">简体中文</a></p>
 
@@ -12,15 +12,15 @@
 
 > **Distribution**: **Free Community Edition** — all core protection features in this release are free to use for personal and commercial sites (pre-built binary distribution). This repository hosts official documentation, architecture diagrams, reproducible BlazeHTTP benchmarks, pre-built Releases, and community issue tracking.
 >
-> **Official Links**: [GMSSH Website](https://gmssh.com) · [GMSSH Main Repo](https://github.com/GMSSH/GMSSH) · [Discord](https://discord.gg/ZwjKdRG8en) · [Docs Index](./docs/README.md) · [CLI API](./docs/CLI_API.md) · [Migration Guide](./docs/MIGRATION.md) · [Changelog](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-waf/releases) · [Security](./SECURITY.md) · *Last updated: 2026-12-17*
+> **Official Links**: [GMSSH Website](https://gmssh.com) · [GMSSH Main Repo](https://github.com/GMSSH/GMSSH) · [Discord](https://discord.gg/ZwjKdRG8en) · [Docs Index](./docs/README.md) · [CLI API](./docs/CLI_API.md) · [Migration Guide](./docs/MIGRATION.md) · [Changelog](./CHANGELOG.md) · [Releases](https://github.com/GMSSH/gm-waf/releases) · [Security](./SECURITY.md) · *Last updated: 2026-12-28*
 
 | Key Facts | Details |
 | :--- | :--- |
 | **Edition & Pricing** | **Free Community Edition** (all current core features free for personal & commercial use) |
 | **Deployment** | Pre-built single Go binary (`systemd`), hooks into host Nginx, **zero Docker** |
-| **BlazeHTTP v0.3.0 (33,877 samples)** | **84.50%** detection · **0.68–0.69%** FP · **12.89–12.92 ms** avg latency (`PL1`, `-c 10`, 2 runs) |
-| **Memory Footprint** | **~68 MB** idle RSS (188–384 MB under full 33,877-sample load) |
-| **Benchmark Provenance** | `2026-12-17` · 8 vCPU / 7.8 GiB · Ubuntu 6.8 · [Full Report](./docs/benchmark.md) |
+| **BlazeHTTP v0.3.0 (33,877 samples)** | **86.93%** detection (`572/658`) · **0.69%** FP (`229/33,219`) · **99.07%** accuracy · **9.37–9.38 ms** avg (`PL1`, `-c 10`, 2 runs) |
+| **Memory Footprint** | **~71 MB** idle RSS (**159.5–164.4 MB** peak under full 33,877-sample PL1 load, **-54–57%** vs `v0.3.0`) |
+| **Benchmark Provenance** | `2026-12-28` · 8 vCPU / 7.8 GiB · Ubuntu 6.8 · `gmwaf v0.4.0` · [Full Report](./docs/benchmark.md) |
 
 ---
 
@@ -40,11 +40,11 @@ Instead of forcing you to choose between **ModSecurity** (high false positives a
 
 | Area | Implementation |
 | :--- | :--- |
-| **Static Fast Path + Lua UDS Bridge** | Static files bypass WAF via native Nginx `sendfile()` (`16,434 QPS`; WordPress `?ver=` bypass `27,865 QPS`); internal redirect deduplication (`try_files` / SPA) prevents double CC/QPS counting; dynamic requests run over local `run/inspect.sock` (`~0.2 ms` RTT) with `50 ms` automatic Fail-Open and true zero-byte HTTP `444` silent drop support. |
-| **5-Stage Hot-Reloadable Pipeline (`<1 ms`)** | Configurable order: `Whitelist → IP & Geo Block (ip.dat) → CC / 5s JS Challenge / Waiting Room → Custom Rules (OR-of-ANDs + Site Password Gate) → Deep Engine (OWASP CRS v4 + Go Semantic + 13 CVEs)`. Includes zero-bypass large-JSON pruning (`>1 KB`), native GraphQL compatibility, and CMS rich-text false-positive optimization. |
-| **Production Safety & Chaos Self-Healing** | Pre-reload `nginx -t` with automatic rollback, Nginx bridge drift detection & 1-click self-healing (verified across 7 chaos scenarios), zero-downtime binary upgrade auto-restart, dual-stack loopback anti-lockout (`127.0.0.1` & `::1`), Under-Attack control-plane exemption, high-load auto-degrade, and **TCP `80,443`-scoped L3/L4 host firewall sync** that never locks out SSH (port 22). |
+| **Static Fast Path + Lua UDS Bridge** | Static files bypass WAF via native Nginx `sendfile()` (`66,551 QPS` on 4 KB JS; WordPress `?ver=` bypass `65,210 QPS`); internal redirect deduplication (`try_files` / SPA) prevents double CC/QPS counting; dynamic requests run over local `run/inspect.sock` (`~0.2 ms` RTT) with `50 ms` automatic Fail-Open and true zero-byte HTTP `444` silent drop support. |
+| **5-Stage Hot-Reloadable Pipeline (`<1 ms`)** | Configurable order: `Whitelist → IP & Geo Block (Hybrid IPinfo Lite + ip2region) → CC / 5s JS Challenge / Waiting Room → Custom Rules (OR-of-ANDs + Site Password Gate) → Deep Engine (OWASP CRS v4 + Go Semantic + 13 CVEs)`. Includes **LLM inference gateway smart advisory & 1-click anti-FP**, zero-bypass large-JSON (`>1 KB`) pruning, native GraphQL compatibility, and CJK UTF-8 / Markdown / CMS rich-text FP optimization. |
+| **Production Safety & Chaos Self-Healing** | Pre-reload `nginx -t` with automatic rollback, Nginx bridge drift detection & 1-click self-healing (verified across 7 chaos scenarios), zero-downtime binary upgrade auto-restart, dual-stack loopback & OfficeGuard NAT anti-lockout, Under-Attack control-plane exemption, high-load auto-degrade, and **TCP `80,443`-scoped L3/L4 host firewall sync** (`GM-WAF` comment) that never locks out SSH (port 22). |
 | **Zero Extra Attack Surface** | No exposed admin web port and no separate WAF login; control plane runs locally over `0600` `run/control.sock` via `gmwaf` CLI or [GMSSH](https://github.com/GMSSH/GMSSH) over SSH. |
-| **Observability & Compliance** | AES-GCM encrypted secrets, tamper-evident **HMAC-SHA256 audit chain**, 50 atomic config snapshots with 1-click rollback, priority-queued alert webhooks (DingTalk, WeCom, Feishu, Generic HMAC), and SSRF-hardened external rule feeds. |
+| **Observability, Feeds & Compliance** | AES-GCM encrypted secrets, tamper-evident **HMAC-SHA256 audit chain**, 50 atomic config snapshots with 1-click rollback, 1M-row SQLite log optimization, priority-queued alert webhooks (DingTalk, WeCom, Feishu, Generic HMAC), and SSRF-hardened external **blocklist & allowlist IP/rule feeds** (Bearer token + ETag `304`). |
 
 ### Protection Coverage: 17 Categories + 13 CVE Virtual Patches
 
@@ -60,36 +60,37 @@ GM WAF ships with **17 independently switchable detection categories** (`Block` 
 
 ## 3. Benchmarks: 33,877-Sample BlazeHTTP Results
 
-**Summary**: Across two consecutive runs of the official unmodified **33,877-sample `chaitin/blazehttp v0.3.0`** corpus (`2026-12-17`), GM WAF PL1 Balanced achieves **84.50% detection** (`556/658`), **0.68–0.69% false positives** (`227–229/33,219`), **99.02–99.03% overall accuracy**, and **12.89–12.92 ms average latency** with `0` errors. Under `httpbench` (`c=50`), static fast-path serves **16,434 QPS** (WordPress `?ver=` static bypass **27,865 QPS**), dynamic full CRS+semantic serves **4,536 QPS**, and 90% normal + 10% SQLi mixed traffic serves **4,373 QPS** with **2,629/2,629 (100%)** SQLi blocked (`nr_throttled = 0`, `memory.events high = 0`).
+**Summary**: Across two consecutive runs of the official unmodified **33,877-sample `chaitin/blazehttp v0.3.0`** corpus (`2026-12-28`, `gmwaf v0.4.0`), GM WAF PL1 Balanced locks in **86.93% detection** (`572/658`, `+2.43%` vs `v0.3.0`), **0.69% false positives** (`229/33,219`), **99.07% overall accuracy**, and **9.37–9.38 ms average latency** (`-27%` faster, `1,037 req/s`) with **159.5–164.4 MB peak RSS** (`-54–57%` memory vs `v0.3.0`) and `0` errors. Under `httpbench` (`c=50`, 1.34M total requests, `0` errors), static fast-path serves **66,551 QPS** (WordPress `?ver=` static bypass **65,210 QPS**), dynamic full CRS+semantic serves **4,703 QPS**, 2 KB JSON POST serves **3,956 QPS**, and 90% normal + 10% SQLi mixed traffic serves **4,596 QPS** with **2,765/2,765 (100%)** SQLi blocked (`nr_throttled = 0`, `memory.events high = 0`).
 
 | Test Profile / Workload | Concurrency | Key Result | Avg Latency | Peak / Idle RSS |
 | :--- | :---: | :--- | :---: | :---: |
-| **BlazeHTTP v0.3.0 — PL1 Balanced** (2 runs) | 10 | **84.50%** detection · **0.68–0.69%** FP · **99.02–99.03%** accuracy | **12.89–12.92 ms** | 349–384 / ~68 MB |
-| **BlazeHTTP v0.3.0 — PL2 Strict** | 10 | **94.22%** detection · 32.51% FP | 24.08 ms | 543.9 / ~68 MB |
-| **httpbench — Static Fast Path** (`/static/app.js`) | 50 | **16,434 QPS** (WordPress `?ver=` bypass **27,865 QPS**, 0 errors) | **3.03 ms** | 194.4 MB |
-| **httpbench — Dynamic API** (Full CRS + Semantic) | 50 | **4,536 QPS** (0 errors; `+1.48 ms` at `c=10` vs WAF OFF) | **10.99 ms** | 239.5 MB |
-| **httpbench — Mixed 90% Normal + 10% SQLi** | 50 | **4,373 QPS** · **100% SQLi blocked** (2,629/2,629) | **11.40 ms** | 252.9 MB |
-| **3-Round Full QA, Chaos & Business Truth Suite** | Live E2E | **7/7** chaos self-healing · **21/21** deep combo/IP feeds · **21/21** real business & UI settings PASS | — | `0` race errors |
+| **BlazeHTTP v0.3.0 — PL1 Balanced** (2 runs) | 10 | **86.93%** detection (`572/658`) · **0.69%** FP (`229`) · **99.07%** accuracy | **9.37–9.38 ms** | **159.5–164.4** / ~71 MB |
+| **BlazeHTTP v0.3.0 — PL2 Strict** | 10 | **94.68%** detection (`623/658`) · 32.73% FP | **16.40 ms** | **240.5** / ~71 MB |
+| **BlazeHTTP v0.3.0 — PL3 Paranoid** | 10 | **95.29%** detection (`627/658`) · 33.50% FP | **18.72 ms** | **303.1** / ~71 MB |
+| **httpbench — Static Fast Path** (`/static/app.js`, 4 KB) | 50 | **66,551 QPS** (WordPress `?ver=` bypass **65,210 QPS**, 0 errors) | **0.70 ms** | 231.6 MB *(flat)* |
+| **httpbench — Dynamic API** (Full CRS + Semantic) | 50 | **4,703 QPS** (0 errors; `+1.71 ms` at `c=10` vs WAF OFF) | **10.60 ms** | 292.5 MB |
+| **httpbench — Mixed 90% Normal + 10% SQLi** | 50 | **4,596 QPS** · **100% SQLi blocked** (`2,765/2,765`, 0 errors) | **10.83 ms** | 290.4 MB |
+| **httpbench — Large JSON POST (2 KB)** | 50 | **3,956 QPS** (zero-bypass `>1 KB` inert-leaf pruning, 0 errors) | **12.60 ms** | 343.7 MB |
 
-> **Test Environment**: `2026-12-17`, 8 vCPU Intel Xeon Gold 6148 / 7.8 GiB RAM / Ubuntu 6.8, live `Nginx 1.24.0 → bridge.lua → inspect.sock → gmwaf`, `chaitin/blazehttp v0.3.0` (`SHA-256: 808e6897...2ecd288`).  
+> **Test Environment**: `2026-12-28`, 8 vCPU Intel Xeon Gold 6148 / 7.8 GiB RAM / Ubuntu 6.8, live `Nginx 1.24.0 → bridge.lua → inspect.sock → gmwaf v0.4.0` (`SHA-256: 8dc6f42f...564902f9`), `chaitin/blazehttp v0.3.0` (`SHA-256: 808e6897...2ecd288`), `nr_throttled = 0`, `memory.events high = 0`.  
 > → Complete matrices, P50/P95/P99 latency & reproduction script: **[docs/benchmark.md](./docs/benchmark.md)** · **[Raw Report](./docs/BLAZEHTTP_BENCHMARK_REPORT.md)**
 
 ---
 
 ## 4. Comparison: Architecture & Benchmark Reference
 
-**Summary**: Compared with traditional Nginx WAF modules (such as ModSecurity CRS PL1) and typical Docker-based reverse-proxy WAF stacks, GM WAF attaches directly to host Nginx as a single `systemd` binary (**~68 MB idle RSS**, **zero Docker**, **zero exposed admin port**) and records **84.50% detection**, **0.68–0.69% false positives**, and **12.89–12.92 ms average latency** on the 33,877-sample BlazeHTTP v0.3.0 corpus. Use [`benchmarks/run_blazehttp.sh`](./benchmarks/run_blazehttp.sh) to benchmark side-by-side on your own hardware.
+**Summary**: Compared with traditional Nginx WAF modules (such as ModSecurity CRS PL1) and typical Docker-based reverse-proxy WAF stacks, GM WAF attaches directly to host Nginx as a single `systemd` binary (**~71 MB idle RSS**, **160 MB peak under full BlazeHTTP PL1**, **zero Docker**, **zero exposed admin port**) and records **86.93% detection**, **0.69% false positives**, and **9.37–9.38 ms average latency** on the 33,877-sample BlazeHTTP v0.3.0 corpus. Use [`benchmarks/run_blazehttp.sh`](./benchmarks/run_blazehttp.sh) to benchmark side-by-side on your own hardware.
 
-| Dimension | ModSecurity (CRS PL1)\* | Typical Docker Reverse-Proxy WAFs | **GM WAF (PL1, `-c 10`)** |
+| Dimension | ModSecurity (CRS PL1)\* | Typical Docker Reverse-Proxy WAFs | **GM WAF v0.4.0 (PL1, `-c 10`)** |
 | :--- | :---: | :---: | :---: |
 | **Deployment Model** | Nginx C module (`nginx.conf`) | Multi-container Docker proxy stack | **Single Go `systemd` binary + 50-line Lua bridge** |
 | **Docker Required** | No | Yes | **No** |
-| **Memory Footprint (RSS)** | ~300–500 MB | 2–4 GB | **~68 MB idle** *(188–384 MB full load)* |
-| **Static Assets Path** | Passes through module hooks | Extra container proxy hop | **Bypasses WAF via native `sendfile()`** (`16,434 QPS`) |
+| **Memory Footprint (RSS)** | ~300–500 MB | 2–4 GB | **~71 MB idle** *(160–164 MB full PL1 peak)* |
+| **Static Assets Path** | Passes through module hooks | Extra container proxy hop | **Bypasses WAF via native `sendfile()`** (`66,551 QPS`) |
 | **Public Admin Port** | None (CLI config) | Separate web admin port | **None** (local `0600` UDS / GMSSH over SSH) |
-| **BlazeHTTP Detection Rate** | 69.74%\* | Varies by engine/tier | **84.50%** *(556 / 658)* |
-| **BlazeHTTP False Positives** | 17.58%\* | Varies by engine/tier | **0.68–0.69%** *(227–229 / 33,219)* |
-| **BlazeHTTP Avg Latency** | 31.15 ms\* | Varies by hardware | **12.89–12.92 ms** |
+| **BlazeHTTP Detection Rate** | 69.74%\* | Varies by engine/tier | **86.93%** *(572 / 658)* |
+| **BlazeHTTP False Positives** | 17.58%\* | Varies by engine/tier | **0.69%** *(229 / 33,219)* |
+| **BlazeHTTP Avg Latency** | 31.15 ms\* | Varies by hardware | **9.37–9.38 ms** |
 | **Pricing (Current Edition)** | Free (Open Source) | Often Community / Paid Pro split | **Free Community Edition (All Core Features)** |
 
 > **Methodology Disclaimer**: \*ModSecurity (CRS PL1) baseline figures are cited from published BlazeHTTP benchmark reports on different hardware and corpus counts (`33,669` vs. `33,877`), provided strictly for order-of-magnitude reference rather than a direct apples-to-apples ranking. GM WAF runs disabled CC/auto-ban so single-source traffic would not skew rule accuracy.
@@ -137,13 +138,13 @@ gmwaf waf-sites-sync
 The current **Free Community Edition** includes all core protection features (17 detection categories, 13 CVE virtual patches, CC/5s JS shield, custom rules, alert webhooks, HMAC audit chain, host firewall linkage) free for both personal and commercial sites, with no mandatory login or telemetry. It is distributed as pre-built static binaries; third-party open-source dependencies are attributed in [THIRD-PARTY-NOTICES.md](./THIRD-PARTY-NOTICES.md).
 
 **Does GM WAF require Docker?**  
-No. It runs as a single statically compiled Go binary managed by `systemd` (~68 MB idle RSS) and hooks into your existing host Nginx.
+No. It runs as a single statically compiled Go binary managed by `systemd` (~71 MB idle RSS, ~160 MB peak under full BlazeHTTP PL1 load) and hooks into your existing host Nginx.
 
 **Will it slow down my website?**  
-Static assets bypass WAF completely via native Nginx `sendfile()` (`16,434 QPS`; WordPress `?ver=` static bypass `27,865 QPS`). Dynamic requests are inspected over a local Unix socket (`~0.2 ms` RTT) and automatically fail open after `50 ms`; full 33,877-sample BlazeHTTP average latency is `12.89–12.92 ms` (`-c 10`).
+Static assets bypass WAF completely via native Nginx `sendfile()` (`66,551 QPS` on 4 KB JS; WordPress `?ver=` static bypass `65,210 QPS`). Dynamic requests are inspected over a local Unix socket (`~0.2 ms` RTT) and automatically fail open after `50 ms`; full 33,877-sample BlazeHTTP average latency is `9.37–9.38 ms` (`-c 10`).
 
 **How does it compare to ModSecurity and Docker-based WAFs?**  
-See [Section 4](#4-comparison-architecture--benchmark-reference). GM WAF runs as a single `systemd` binary (~68 MB idle RSS, zero Docker, no exposed admin port) and records `84.50%` detection / `0.68–0.69%` FP / `12.89–12.92 ms` avg latency on BlazeHTTP v0.3.0; we encourage side-by-side self-testing on your own hardware.
+See [Section 4](#4-comparison-architecture--benchmark-reference). GM WAF runs as a single `systemd` binary (~71 MB idle RSS, ~160 MB full PL1 peak, zero Docker, no exposed admin port) and records `86.93%` detection / `0.69%` FP / `9.37–9.38 ms` avg latency on BlazeHTTP v0.3.0; we encourage side-by-side self-testing on your own hardware.
 
 **Can it break my Nginx config or lock me out of SSH?**  
 Every Nginx update is backed up and checked with `nginx -t` first, rolling back automatically on error. Loopback addresses (`127.0.0.1`, `::1`) cannot be blocked by rules, and L3/L4 host firewall sync only blocks Web TCP ports (`80,443`), never SSH (port 22).

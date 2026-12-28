@@ -1,4 +1,4 @@
-# GM WAF Technical Architecture / 系统技术架构说明（v0.3.0）
+# GM WAF Technical Architecture / 系统技术架构说明（v0.4.0）
 
 > Back to [README (English)](../README.md) · [README (简体中文)](../README_ZH.md) · [Docs Index](./README.md) · [CLI & Automation API](./CLI_API.md)
 

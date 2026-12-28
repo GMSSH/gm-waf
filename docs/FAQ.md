@@ -7,7 +7,7 @@
 ## 1. Licensing, Distribution & Privacy / 授权、分发与隐私
 
 ### Q1: What features are included in the Free Community Edition? / 免费社区版包含哪些能力？
-All core features in `v0.3.0` are included free for both personal and commercial websites: 17 detection categories (OWASP CRS v4 compatible + Go semantic engine), 13 built-in CVE virtual patches (including Next.js `CVE-2025-29927`), CC rate limiting / 5-second JS challenge / waiting room, custom grouped AND/OR rules, site access password gate, alert webhooks (DingTalk / WeCom / Feishu / Generic HMAC), tamper-evident HMAC-SHA256 audit chain, 50 atomic config snapshots, and web-port-scoped host firewall linkage.
+All core features in `v0.4.0` are included free for both personal and commercial websites: 17 detection categories (OWASP CRS v4 compatible + Go semantic engine), 13 built-in CVE virtual patches (including Next.js `CVE-2025-29927`), LLM inference gateway smart advisory & 1-click anti-FP, CC rate limiting / 5-second JS challenge / waiting room, custom grouped AND/OR rules, IP blocklist & allowlist feeds (Bearer + ETag `304`), site access password gate, alert webhooks (DingTalk / WeCom / Feishu / Generic HMAC), tamper-evident HMAC-SHA256 audit chain, 50 atomic config snapshots, and web-port-scoped host firewall linkage.
 
 ### Q2: Does GM WAF require cloud login or send telemetry? / 需要注册云账号或上报数据吗？
 No. GM WAF runs 100% locally on your Linux host with zero mandatory cloud login, zero license-server phone-home, and zero analytics telemetry. External HTTP requests are made **only** when you explicitly configure an outbound alert webhook or an external rule feed.
@@ -50,7 +50,7 @@ Your existing Nginx site configs remain intact.
 No. `bridge.lua` enforces a strict **`50 ms` timeout** over local `run/inspect.sock` and automatically **fails open** (`return` to Nginx normal processing) if the daemon is unavailable or busy. In addition, `gmwaf` uses `CPUWeight=80`, `GOMEMLIMIT=512MiB < MemoryHigh=896M < MemoryMax=1G`, and automatic high-load degradation.
 
 ### Q9: Why do WordPress `?ver=x.y` assets stay fast? / 为什么 WordPress 静态资源带 `?ver=` 依然极快？
-`bridge.lua` recognizes clean version-only query strings (such as `?ver=7.2` on `.js`/`.css`) and lets Nginx serve them directly (`27,865 QPS` in `httpbench`). If any attacker appends suspicious characters or payloads to `?ver=`, the request is immediately routed to deep inspection and blocked (`403`).
+`bridge.lua` recognizes clean version-only query strings (such as `?ver=7.2` on `.js`/`.css`) and lets Nginx serve them directly (`65,210 QPS` in `httpbench` on 4 KB JS). If any attacker appends suspicious characters or payloads to `?ver=`, the request is immediately routed to deep inspection and blocked (`403`).
 
 ### Q10: Can host firewall linkage accidentally lock me out of SSH (port 22)? / 宿主机防火墙联动会误封我自己的 SSH 22 端口吗？
 No. Two hard guardrails prevent lockout:
@@ -69,8 +69,8 @@ Configure **Settings → Client IP Extraction**: choose `CF-Connecting-IP` (or `
 - **Surgical 1-Click Exemption**: Open **Attack Logs** → inspect the highlighted parameter → click **1-Click Whitelist** (or run `gmwaf waf-attack-log-whitelist --json '{"id":"<log-id>","mode":"crs"}'`). This adds a narrow **`site + URI + rule_id`** exemption (`<1 ms` hot reload), then click **Replay** (`waf-attack-log-replay`) to confirm it passes.
 
 ### Q13: Should I use PL1 Balanced or PL2 Strict in production? / 生产环境选 PL1 均衡还是 PL2 严格？
-- **PL1 Balanced (Recommended Default)**: `84.50%` BlazeHTTP detection with `0.68–0.69%` false positives (`99.03%` overall accuracy). Ideal for general websites, CMS, e-commerce, and public APIs.
-- **PL2 Strict**: `94.22%` detection with `32.51%` false positives on generic traffic. Best reserved for high-sensitivity internal/financial APIs with explicit allowlists.
+- **PL1 Balanced (Recommended Default)**: `86.93%` BlazeHTTP detection (`572/658`) with `0.69%` false positives (`99.07%` overall accuracy, `9.37–9.38 ms` avg). Ideal for general websites, CMS, e-commerce, and public APIs.
+- **PL2 Strict**: `94.68%` detection (`623/658`, `16.40 ms` avg) with `32.73%` false positives on generic traffic. Best reserved for high-sensitivity internal/financial APIs with explicit allowlists.
 
 ### Q14: How do I enable offline GeoIP region blocking (`ip.dat`)? / 如何启用离线地区封禁（`ip.dat`）？
 GM WAF does not bundle proprietary GeoIP databases. Place your licensed `ip.dat` at `/opt/gm/waf/ip.dat` (or set `GMWAF_IP_DAT=/path/to/ip.dat` in `gmwaf.service`), restart `gmwaf`, and verify with `gmwaf waf-geo-regions` (`"ip_db_loaded": true`).

@@ -14,9 +14,9 @@ This guide explains how to migrate existing Linux Nginx sites to **GM WAF** safe
 | Dimension / 维度 | ModSecurity (`libmodsecurity`) | Typical Docker Reverse-Proxy WAFs (常见容器化 WAF) | Panel-Bundled Lua WAF (传统面板内置 WAF) | **GM WAF (Free Community Edition)** |
 | :--- | :--- | :--- | :--- | :--- |
 | **Deployment / 部署方式** | Nginx C module (`nginx.conf`) | Multi-container Docker reverse-proxy cluster | Panel-coupled Lua plugin | Single Go `systemd` binary + 50-line host Nginx Lua bridge |
-| **Idle Memory / 待机内存** | ~300–500 MB | 2–4 GB | ~150–400 MB (plus panel) | **~68 MB RSS** (zero Docker) |
-| **BlazeHTTP PL1 Detection / 检出率** | 69.74%\* | Varies by engine/tier | Varies by ruleset | **84.50%** (`12.89–12.92 ms` avg) |
-| **Static Assets / 静态资源路径** | Passes through module hooks | Proxied through Docker container | Passes through Nginx Lua | **Bypasses WAF via native `sendfile()`** (`16,434 QPS`) |
+| **Idle Memory / 待机内存** | ~300–500 MB | 2–4 GB | ~150–400 MB (plus panel) | **~71 MB RSS** (160 MB full PL1 peak, zero Docker) |
+| **BlazeHTTP PL1 Detection / 检出率** | 69.74%\* | Varies by engine/tier | Varies by ruleset | **86.93%** (`9.37–9.38 ms` avg) |
+| **Static Assets / 静态资源路径** | Passes through module hooks | Proxied through Docker container | Passes through Nginx Lua | **Bypasses WAF via native `sendfile()`** (`66,551 QPS`) |
 | **Public Admin Port / 管理暴露面** | None (CLI config only) | Exposes separate web management port | Exposes panel web port | **Zero public admin ports** (local UDS / GMSSH over SSH) |
 
 *\* ModSecurity (CRS PL1) figure cited from published BlazeHTTP benchmark reports (different hardware/sample count; see [docs/benchmark.md](./benchmark.md)).*

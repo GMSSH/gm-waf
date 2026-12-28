@@ -17,7 +17,7 @@ if [ -z "${GMWAF_BIN:-}" ]; then
   fi
 fi
 WORK_DIR="${WORK_DIR:-/tmp/blazehttp-bench}"
-BLAZE_URL="https://github.com/chaitin/blazehttp/releases/download/v0.3.0/blazehttp_linux_amd64.zip"
+BLAZE_URL="https://github.com/chaitin/blazehttp/releases/download/v0.3.0/blazehttp_0.3.0_linux_amd64.zip"
 EXPECTED_BLAZE_SHA256="808e68973c8f386a4583f0d8c3a6606c7177d145fca8ff40d23cca6952ecd288"
 
 mkdir -p "$WORK_DIR/bin" "$WORK_DIR/results"

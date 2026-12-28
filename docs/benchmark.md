@@ -4,64 +4,77 @@
 
 ## Test Environment & Provenance / 测试环境与口径
 
-- **Date / 测试时间**: `2026-12-17` (`2026-12-16 17:40–17:46 UTC`)
+- **Date / 测试时间**: `2026-12-28` (`2026-12-28 15:31–15:38 UTC`)
 - **Hardware / 硬件环境**: 8 vCPU Intel Xeon Gold 6148 @ 2.40 GHz / 7.8 GiB RAM / Ubuntu Linux 6.8.0-48-generic
-- **Live Pipeline / 被测链路**: `Nginx 1.24.0 → bridge.lua → run/inspect.sock → gmwaf.service` (`CPUWeight=80`, `GOMEMLIMIT=512MiB`, `MemoryHigh=896M`, cgroup v2 `GOMAXPROCS`)
+- **Live Pipeline / 被测链路**: `Nginx 1.24.0 (Ubuntu) → bridge.lua → run/inspect.sock → gmwaf.service` (`CPUWeight=80`, `GOMEMLIMIT=512MiB`, `MemoryHigh=896M`, `MemoryMax=1G`, cgroup v2 `GOMAXPROCS`)
 - **Benchmark Binary / 评测工具**: Official unmodified `chaitin/blazehttp v0.3.0` (33,877 samples; SHA-256: `808e68973c8f386a4583f0d8c3a6606c7177d145fca8ff40d23cca6952ecd288`)
-- **Evaluated Build / 被测构建**: `gmwaf v0.3.0` pre-GA build (`SHA-256: 162913eecba872d6b48530bce38461a4260626c1d2451256660deb81b2e68415`). Subsequent `v0.3.0` GA patches added `CVE-2025-29927`, zero-bypass large-JSON pruning, and `try_files` deduplication (verified via 3-round live QA & unit regression).
-- **Policy Configuration / 策略口径**: CC rate limiting, auto-ban, error rate limit, waiting room, and hotlink protection disabled during BlazeHTTP runs so single-source high-frequency testing does not distort rule detection accuracy. Full OWASP CRS v4 compatible rule engine + Go semantic engine + built-in CVE virtual patches + `gzip`/`deflate` body decompression enabled.
-- **No Corpus Hardcoding / 非刷榜声明**: GM WAF uses general-purpose OWASP CRS v4 rules and lexical/semantic analysis with **zero BlazeHTTP-specific rule hardcoding** (evidenced objectively by 102 undetected attack samples and 227–229 FPs at PL1). Independent blind evaluation with **GoTestWAF**, **OWASP FTW**, or **Nuclei** is encouraged.
+- **Evaluated Binary / 被测发行二进制**: Exact `gmwaf-linux-amd64 v0.4.0` release binary (`SHA-256: 8dc6f42fd0af970bdec8934e2c407bc3fbd58fd94777f9ff3d90400e564902f9`)
+- **Policy Configuration / 策略口径**: CC rate limiting, auto-ban, error rate limit, waiting room, login brute-force, and hotlink protection disabled during BlazeHTTP runs so single-source high-frequency testing does not distort rule detection accuracy. Full OWASP CRS v4 compatible rule engine + Go semantic engine + 13 built-in CVE virtual patches + `gzip`/`deflate` body decompression enabled.
+- **No Corpus Hardcoding / 非刷榜声明**: GM WAF uses general-purpose OWASP CRS v4 rules and lexical/semantic analysis with **zero BlazeHTTP-specific rule hardcoding** (evidenced objectively by 86 undetected attack samples and 229 FPs at PL1). Independent blind evaluation with **GoTestWAF**, **OWASP FTW**, or **Nuclei** is encouraged.
 
 ---
 
-## 1. BlazeHTTP v0.3.0 Detection Accuracy Matrix (33,877 Samples)
+## 1. BlazeHTTP v0.3.0 Detection Accuracy Matrix (33,877 Samples, `v0.4.0`)
 
-| Profile / 测试组 | Concurrency | Samples / Errors | Detection (TP / 658) | False Positives (FP / 33,219) | Overall Accuracy | Avg Latency | Peak / Post-Test RSS |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Control (WAF OFF)** | 10 | Probe exit / 0 | — | 0% | — | — | 68.1 / 68.2 MB |
-| **PL1 Balanced (Run 1)** | 10 | 33,877 / **0** | **84.50%** (556/658) | **0.68%** (227) | **99.03%** | **12.92 ms** | 349.1 / 188.3 MB |
-| **PL1 Balanced (Run 2)** | 10 | 33,877 / **0** | **84.50%** (556/658) | **0.69%** (229) | **99.02%** | **12.89 ms** | 384.1 / 216.2 MB |
-| **PL1 Balanced (Medium)** | 20 | 33,877 / **0** | **84.50%** (556/658) | **0.64%** (213) | **99.07%** | **25.94 ms** | 454.5 / 256.9 MB |
-| **PL1 Balanced (High)** | 50 | 33,877 / **0** | **84.50%** (556/658) | **0.55%** (182) | **99.16%** | **66.10 ms** | 543.8 / 512.4 MB |
-| **PL2 Strict** | 10 | 33,877 / **0** | **94.22%** (620/658) | 32.51% (10,798) | 68.01% | **24.08 ms** | 543.9 / 424.1 MB |
+| Profile / 测试组 | Concurrency | Samples / Errors | Detection (TP / 658) | False Positives (FP / 33,219) | Overall Accuracy | Avg Latency | Wall Time (Throughput) | Peak / Post-Test RSS |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Control (WAF OFF)** | 10 | Probe exit / 0 | — | 0% | — | — | 0.02 s | 73.4 / 73.4 MB |
+| **PL1 Balanced (Run 1)** | 10 | 33,877 / **0** | **86.93%** (572/658) | **0.69%** (229) | **99.07%** | **9.38 ms** | 32.67 s (**1,036.9 req/s**) | **159.5 / 140.3 MB** |
+| **PL1 Balanced (Run 2)** | 10 | 33,877 / **0** | **86.93%** (572/658) | **0.69%** (229) | **99.07%** | **9.37 ms** | 32.65 s (**1,037.6 req/s**) | **164.4 / 155.4 MB** |
+| **PL1 Balanced (Medium)** | 20 | 33,877 / **0** | **86.93%** (572/658) | **0.67%** (222) | **99.09%** | **18.57 ms** | 32.19 s (**1,052.4 req/s**) | **184.5 / 155.8 MB** |
+| **PL1 Balanced (High)** | 50 | 33,877 / **0** | **86.17%** (567/658) | **0.59%** (196) | **99.15%** | **47.31 ms** | 32.79 s (**1,033.2 req/s**) | **251.1 / 157.7 MB** |
+| **PL2 Strict** | 10 | 33,877 / **0** | **94.68%** (623/658) | 32.73% (10,874) | 67.80% | **16.40 ms** | 56.45 s (**600.1 req/s**) | **240.5 / 230.8 MB** |
+| **PL3 Paranoid** | 10 | 33,877 / **0** | **95.29%** (627/658) | 33.50% (11,127) | 67.06% | **18.72 ms** | 64.30 s (**526.9 req/s**) | **303.1 / 292.8 MB** |
 
-> **Why FP decreases slightly at `-c 20` / `-c 50` (`227 → 213 → 182`) / 并发升高时误报略降的透明解释**：At `-c 50` (average latency `66.10 ms`), a subset of oversized benign corpus requests hits `bridge.lua`'s `50 ms` Fail-Open timeout (intentionally preserving site availability under saturation), whereas all 658 malicious payloads match quickly in the early semantic/CRS stages and remain locked at `556/658 (84.50%)`. Operators requiring stricter timeout margins on saturated nodes can scale vCPU cores or tune bridge timeout accordingly.
+### Version-over-Version Progress (`v0.3.0` → `v0.4.0`, Same Hardware & Pipeline)
+
+| Metric (BlazeHTTP v0.3.0, PL1 `-c 10`) | `v0.3.0` (`2026-12-17`) | **`v0.4.0` (`2026-12-28`)** | Improvement / 变化 |
+| :--- | :---: | :---: | :---: |
+| **Detection Rate (TP / 658)** | 84.50% (556/658) | **86.93% (572/658)** | **+2.43% (+16 attacks, -15.7% FN)** |
+| **False Positives (FP / 33,219)** | 0.68–0.69% (227–229) | **0.69% (229, 0 variance)** | **Unchanged (zero FP inflation)** |
+| **Overall Accuracy** | 99.02–99.03% | **99.07%** | **+0.04–0.05%** |
+| **Avg Latency** | 12.89–12.92 ms | **9.37–9.38 ms** | **-27.3% faster** |
+| **Full-Corpus Throughput** | 756.5–758.0 req/s | **1,036.9–1,037.6 req/s** | **+36.9% higher** |
+| **Peak RSS (PL1 `-c 10`)** | 349.1–384.1 MB | **159.5–164.4 MB** | **-54.3% to -57.2% lower** |
+| **Peak RSS (PL2 `-c 10`)** | 543.9 MB | **240.5 MB** | **-55.8% lower** |
+
+> **Transparent Note on `-c 50` Saturation / 饱和并发透明说明**：At `-c 50` saturation (average latency `47.31 ms`), a small fraction of oversized corpus samples reaches `bridge.lua`'s `50 ms` Fail-Open timeout (intentionally prioritizing site availability over blocking latency spikes), shifting FP from `229 → 196` and TP from `572 → 567`. Across `-c 10` (Run 1 & Run 2) and `-c 20`, detection remains strictly locked at `572/658 (86.93%)` with `0` errors.
 
 ---
 
-## 2. Throughput & Tail Latency (`httpbench`, HTTP/1.1 Keep-Alive, 636,995 Requests, `0` Errors)
+## 2. Throughput & Tail Latency (`httpbench`, HTTP/1.1 Keep-Alive, 1,343,196 Requests, `0` Errors)
 
 | Workload / 压测场景 | Concurrency | QPS | Avg Latency | P50 | P95 | P99 | Peak RSS |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **WAF OFF — Dynamic GET** | 10 | 9,909.8 | 0.99 ms | 0.94 ms | 1.59 ms | 2.02 ms | 424.1 MB\* |
-| **WAF OFF — Dynamic GET** | 50 | 14,634.8 | 3.39 ms | 3.18 ms | 6.03 ms | 7.88 ms | 194.8 MB |
-| **WAF OFF — Dynamic GET** | 100 | 17,802.7 | 5.59 ms | 5.27 ms | 9.85 ms | 12.65 ms | 194.4 MB |
-| **WAF ON — Static Fast Path** (`/static/app.js`) | 50 | **16,434.7** | **3.03 ms** | **2.83 ms** | **5.41 ms** | **7.06 ms** | 194.4 MB |
-| **WAF ON — WordPress `?ver=7.2` Static Bypass** | 50 | **27,865.0** | **1.76 ms** | **1.55 ms** | **3.68 ms** | **5.16 ms** | 194.6 MB |
-| **WAF ON — Dynamic API** (Full CRS + Semantic) | 10 | **4,023.5** | **2.47 ms** | **2.23 ms** | **4.29 ms** | **6.21 ms** | 220.5 MB |
-| **WAF ON — Dynamic API** (Full CRS + Semantic) | 50 | **4,536.5** | **10.99 ms** | **8.12 ms** | **29.19 ms** | **43.29 ms** | 239.5 MB |
-| **WAF ON — Dynamic API** (Full CRS + Semantic) | 100 | **4,418.8** | **22.56 ms** | **10.37 ms** | **78.51 ms** | **249.97 ms** | 267.3 MB |
-| **WAF ON — Mixed 90% Normal + 10% SQLi** | 50 | **4,373.8** | **11.40 ms** | **8.23 ms** | **30.01 ms** | **50.08 ms** | 252.9 MB |
-| **WAF ON — POST JSON Body (180 B)** | 50 | **2,009.0** | **24.82 ms** | **14.25 ms** | **74.80 ms** | **140.34 ms** | 273.5 MB |
-| **WAF ON — Live WordPress Home (PHP 8.5 + MySQL 9.7)** | 10 | **100.3** | **95.87 ms** | **92.37 ms** | **129.93 ms** | **145.47 ms** | 262.2 MB |
+| **WAF OFF — Dynamic GET** | 10 | 14,976.2 | 0.65 ms | 0.61 ms | 1.06 ms | 1.42 ms | 293.1 MB\* |
+| **WAF OFF — Dynamic GET** | 50 | 24,645.6 | 2.01 ms | 1.83 ms | 3.87 ms | 5.13 ms | 231.6 MB |
+| **WAF OFF — Dynamic GET** | 100 | 28,427.6 | 3.48 ms | 3.19 ms | 6.78 ms | 9.00 ms | 231.6 MB |
+| **WAF ON — Static Fast Path** (`/static/app.js`, 4 KB) | 50 | **66,551.5** | **0.70 ms** | **0.42 ms** | **2.20 ms** | **3.51 ms** | 231.6 MB *(flat)* |
+| **WAF ON — WordPress `?ver=7.2` Static Bypass** | 50 | **65,210.9** | **0.72 ms** | **0.43 ms** | **2.22 ms** | **3.63 ms** | 231.6 MB *(flat)* |
+| **WAF ON — Dynamic API** (Full CRS + Semantic) | 10 | **4,201.2** | **2.36 ms** | **2.09 ms** | **4.16 ms** | **6.35 ms** | 263.5 MB |
+| **WAF ON — Dynamic API** (Full CRS + Semantic) | 50 | **4,703.0** | **10.60 ms** | **7.57 ms** | **29.16 ms** | **51.49 ms** | 292.5 MB |
+| **WAF ON — Dynamic API** (Full CRS + Semantic) | 100 | **4,570.9** | **21.80 ms** | **10.51 ms** | **85.61 ms** | **208.49 ms** | 323.1 MB |
+| **WAF ON — Mixed 90% Normal + 10% SQLi** | 50 | **4,596.1** | **10.83 ms** | **7.79 ms** | **29.06 ms** | **51.27 ms** | 290.4 MB |
+| **WAF ON — POST JSON Body (180 B)** | 50 | **1,907.8** | **26.13 ms** | **13.34 ms** | **87.73 ms** | **174.84 ms** | 337.3 MB |
+| **WAF ON — POST Large JSON Body (2 KB)** | 50 | **3,956.2** | **12.60 ms** | **8.01 ms** | **39.03 ms** | **69.73 ms** | 343.7 MB |
 
-- Same-endpoint dynamic comparison at `c=10`: WAF OFF `0.99 ms` vs. WAF ON `2.47 ms` (**+1.48 ms** overhead for full OWASP CRS v4 + Go semantic inspection).
-- Mixed 90/10 workload: **2,629 / 2,629 (100%)** SQLi probes blocked, `0` errors, `nr_throttled = 0`, `memory.events high = 0`.
-- Post-load memory settled to **191.4 MB** within 3 seconds (no memory leak).
+*\* Note: `WAF OFF` (`c=10`) ran immediately after `PL3` completed (`293.1 MB` residual GC before settling to `231.6 MB` during the next run). Throughout all 790,811 static fast-path and WordPress `?ver=` requests, `gmwaf` RSS stayed completely flat (`231.6 MB`), proving zero WAF daemon involvement on static paths.*
+
+- Same-endpoint dynamic comparison at `c=10`: WAF OFF `0.65 ms` vs. WAF ON `2.36 ms` (**+1.71 ms** overhead for full OWASP CRS v4 + Go semantic inspection).
+- Mixed 90/10 workload: **2,765 / 2,765 (100%)** SQLi probes blocked, `0` errors.
+- Large JSON (`2 KB`, `>1 KB` inert-leaf pruning): **3,956.2 QPS / 12.60 ms avg** (`2.07×` faster than unpruned 180 B JSON while preserving zero-bypass attack detection).
+- Across all **1,546,458 total requests** (203,262 BlazeHTTP + 1,343,196 `httpbench`): **`0` errors**, **`nr_throttled = 0`**, **`memory.events high = 0`**, **`memory.events max = 0`**.
 
 ---
 
-## 3. End-to-End QA, Chaos Self-Healing & Business Truth Verification (`2026-12-17`) / 全量功能、混沌自愈与真实业务核验
-
-Beyond synthetic corpus benchmarks, `v0.3.0` passed 3 rounds of live-host HTTP & UI closed-loop QA (`0` open defects):
+## 3. End-to-End QA, Chaos Self-Healing & Regression Suite
 
 | Verification Suite / 核验套件 | Scope / 覆盖范围 | Result / 结果 |
 | :--- | :--- | :---: |
+| **Go Race Test Suite (`v0.4.0`)** | All 7 Go packages (`adapter/cli`, `control`, `geoip`, `nginxbridge`, `service`, `storage`, `waf`) under `go test -race -count=1 ./...` | **7 / 7 PASS (0 races)** |
 | **Chaos Self-Healing (7 Scenarios)** | Nginx stopped, corrupted `nginx.conf`, deleted `systemd` + `kill -9`, deleted `inspect.sock`, tampered `bridge.token`, `chmod 000 bridge.lua`, external config drift | **7 / 7 PASS** |
-| **Deep Combo, Pipeline & Live IP Feeds** | Pipeline stage reordering, DNF AND/OR truth table, IP group protection, live Cloudflare HTTPS CIDR sync (`< /16` wide-mask anti-self-ban), cross-site isolation, Waiting Room | **21 / 21 PASS** |
-| **Real Business & UI Setting Truth** | Live WordPress journey, CMS rich-text FP fix, 4 global modes + ACME bypass, zero-byte `444` TCP drop, per-category `Block`/`Observe`/`Off`, 6 presets, Auth Shield, header rewrites | **21 / 21 PASS** |
-| **Large JSON Pruning, GraphQL & `CVE-2025-29927`** | Clean 16 KB JSON inert-leaf pruning (`200`), 16 KB filler + SQLi/XSS/NoSQL/Fastjson zero-bypass (`403`), benign GraphQL (`200`), Next.js `x-middleware-subrequest` (`403`) | **PASS** |
-| **Go Race Tests & Native i18n** | All 7 Go packages under `go test -race` + 2,360 `vue-i18n` EN/ZH keys compiled cleanly | **0 errors** |
+| **Deep Combo, Pipeline & Live IP Feeds** | Pipeline stage reordering, DNF AND/OR truth table, IP group protection, live blocklist/allowlist feeds (Bearer + ETag 304, `< /16` anti-self-ban), cross-site isolation, Waiting Room | **21 / 21 PASS** |
+| **Real Business & Anti-FP Truth** | Live WordPress journey, LLM inference gateway advisory & 1-click anti-FP, CJK UTF-8 & Markdown backtick FP elimination, 16 KB JSON zero-bypass pruning, GraphQL, Next.js `CVE-2025-29927`, zero-byte `444` drop | **PASS** |
 
 ---
 

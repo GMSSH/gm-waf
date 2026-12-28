@@ -5,6 +5,30 @@ All notable changes to **GM WAF** (`gmwaf`) are documented in this file.
 
 ---
 
+## [v0.4.0] — 2026-12-28
+
+### Detection, Engine & False-Positive Precision / 检测引擎与精准防误报
+- **Higher BlazeHTTP Detection & Lower Latency/Memory**: Live Linux + Nginx 1.24.0 BlazeHTTP v0.3.0 (33,877 samples, `-c 10`, 2 consecutive runs) improved from `84.50%` to **`86.93%` (`572/658`, `+16` real attacks caught)** at unchanged `0.69%` FP (`99.07%` accuracy), while cutting average latency **-27%** (`12.89 ms → 9.37 ms`), boosting full-corpus throughput **+37%** (`757 → 1,037 req/s`), and slashing peak RSS by **-54–57%** (`349–384 MB → 159.5–164.4 MB`).  
+  **检出率跃升、延迟更低、内存腰斩**：同机 Linux + Nginx 1.24.0 官方 BlazeHTTP v0.3.0（33,877 全样本、`-c 10` 两轮实测）PL1 检出率从 `84.50%` 提升至 **`86.93%`（572/658，多拦 16 条真实攻击）**、误报维持 `0.69%`（综合准确率 `99.07%`）；平均耗时直降 **27%**（`12.89 ms → 9.37 ms`）、全量吞吐提升 **37%**（`1,037 req/s`）、峰值内存直降 **54–57%**（`349–384 MB → 159.5–164.4 MB`）。
+- **LLM Inference Gateway Smart Advisory & 1-Click Anti-FP**: Added automatic detection of LLM inference API gateways (OpenAI-compatible / Ollama / vLLM routes) with anti-spoofing hardening, least-privilege `custom_block` scoping, and one-click anti-FP rule generation.  
+  **LLM 推理网关智能识别与一键防误报**：新增大模型推理接口智能感知与一键防误报策略，内置防伪造校验与最小权限规则作用域。
+- **Hot-Path Performance Engine**: Replaced repeated full-body scans with single-pass ASCII Aho-Corasick DFA, CVE anchor pruning, structured XSS gating, tighter Coraza concurrency control, and `bridge.lua` UDS write-timeout / Broken-pipe & keepalive retry fixes (`3,956 QPS` on 2 KB JSON POST; `4,703 QPS` dynamic API at `c=50`).  
+  **热路径深度提速**：引入单遍 ASCII Aho-Corasick DFA、CVE 锚点剪枝、结构化 XSS 门控与 Coraza 并发控制优化，并修复 `bridge.lua` UDS 写超时、Broken pipe 与超时重传边界问题（2 KB JSON POST 达 `3,956 QPS`，动态 API 达 `4,703 QPS`）。
+- **Precision Anti-FP & Bypass Closure**: Eliminated PL1 SSRF/Node.js/upload false positives, Markdown backtick RCE false positives, and PL2/PL3 CJK UTF-8 / multiline literal-percent false positives via ASCII-preserving zero-bypass lexical verifiers; closed header SSTI, wildcard RCE, `PATH_INFO`/`xmlrpc` multicall, compressed-body PHP/LFI/XXE, and benign `//`/`%25` allowlist matching edge cases.  
+  **高发误报根治与绕过补洞**：新增保留 ASCII 的零绕过词法二次校验器，消除 CJK 中文 UTF-8、Markdown 反引号与 SSRF/Node.js/上传等高发误报，同时封堵 Header SSTI、通配符 RCE、`PATH_INFO`/`xmlrpc` multicall、压缩体穿透与白名单 `//`/`%25` 匹配边界。
+
+### Feeds, GeoIP, Reliability & Console UX / 规则订阅、地理库、稳定性与界面
+- **IP Allowlist Feeds & Auth Sync**: Added external IP allowlist feeds alongside blocklists, with Bearer token authentication, ETag `304` incremental sync, and in-place feed editing.  
+  **IP 白名单订阅与增量同步**：支持外部 IP 白名单订阅源、Bearer Token 鉴权、ETag `304` 增量拉取与在线编辑。
+- **Hybrid Offline GeoIP & Compliant Maps**: Added hybrid offline GeoIP resolution (`IPinfo Lite` + `ip2region`), standard China/World map visualization, and host light/dark theme synchronization (`gm-external-app-theme`).  
+  **混合离线 GeoIP 与合规地图**：支持 `IPinfo Lite + ip2region` 混合离线地理库、标准中国/世界地图展示与宿主桌面深浅色主题自动联动。
+- **1M-Row Attack Log Speedup & Zero `SQLITE_BUSY`**: Optimized SQLite attack log queries for million-row datasets, eliminated `SQLITE_BUSY` lock contention, and added batch log export/clear/delete.  
+  **百万级日志加速与零 `SQLITE_BUSY`**：深度优化百万行攻击日志查询与写入锁竞争，支持攻击日志导出、清理与批量删除。
+- **OfficeGuard NAT Anti-Lockout & Ban History**: Added OfficeGuard NAT anti-lockout protection, decoupled manual IP ban with `GM-WAF` `iptables` comment tagging, unified 24h ban history view, and hardened GMAI prompt boundaries & preview CSP.  
+  **OfficeGuard NAT 防误封与封禁历史**：新增办公出口 NAT 防误封保护、手动封禁解耦并打 `GM-WAF` 防火墙标签、统一 24 小时封禁历史视图，并加固 GMAI 提示词边界与拦截页预览 CSP。
+
+---
+
 ## [v0.3.0] — 2026-12-17
 
 ### Detection & Engine / 检测与规则引擎
