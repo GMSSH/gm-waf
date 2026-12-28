@@ -167,52 +167,32 @@ Run `gmwaf waf-simulate-attack --json '{"host":"your-domain"}'` or use the 10-ca
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/screenshots/01-overview-2d.png" alt="Security Overview — 2D Attack Map, 24h Trends & Top Hosts" />
-      <br /><sub><b>Security Overview (2D Map)</b> — Real-time QPS, 24h trends & block breakdown</sub>
+      <img src="./docs/screenshots/en/02-overview-3d.png" alt="GM WAF 3D Threat Globe and Live Blocks" />
+      <br /><sub><b>3D Threat Globe &amp; Live Blocks</b> — Interactive 3D threat map, live blocks &amp; top attack types</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/screenshots/02-overview-3d.png" alt="3D Global Attack Situation Globe & Live Feed" />
-      <br /><sub><b>3D Attack Globe</b> — Interactive 3D threat trajectory globe & live intercept stream</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/03-sites.png" alt="Protected Sites & Per-Site Policy Overrides" />
-      <br /><sub><b>Protected Sites</b> — Auto-discovered Nginx sites, per-site toggles & Password Gate</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/04-attack-logs.png" alt="Attack Logs & Syntax-Highlighted Request Inspector" />
-      <br /><sub><b>Attack Logs & Inspector</b> — Highlighted HTTP payload, 1-click IP ban & whitelist</sub>
+      <img src="./docs/screenshots/en/01-overview-2d.png" alt="GM WAF 2D Threat Map and Console" />
+      <br /><sub><b>Security Console (2D Map)</b> — Global threat trajectories, protection mode &amp; live intercept stream</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/screenshots/05-base-protection.png" alt="Base Protection — 6 Scenario Presets & 17 CRS Categories" />
-      <br /><sub><b>Base Protection</b> — 6 turn-key presets, 17 categories & hot-reloadable CVE patches</sub>
+      <img src="./docs/screenshots/en/03-sites.png" alt="GM WAF Protected Sites and Per-Site Overrides" />
+      <br /><sub><b>Protected Sites</b> — Auto-synced Nginx sites with per-site toggles &amp; policy overrides</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/screenshots/06-cc-protection.png" alt="CC Rate Limiting, 4xx/5xx Error Limit & Waiting Room" />
-      <br /><sub><b>CC & Error Limiting</b> — Global/per-path CC, 4xx/5xx error limit, Waiting Room & Auto-Ban</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/07-custom-rules.png" alt="Custom Rules — Grouped AND/OR Builder & Rule Feeds" />
-      <br /><sub><b>Custom Rules</b> — Templates, grouped AND/OR matcher, IP groups & external feeds</sub>
-    </td>
-    <td width="50%" align="center">
-      <img src="./docs/screenshots/08-alerts.png" alt="Alert Notifications — DingTalk, WeCom, Feishu & Generic HMAC" />
-      <br /><sub><b>Alert Notifications</b> — DingTalk / WeCom / Feishu / Generic HMAC-SHA256 webhooks</sub>
+      <img src="./docs/screenshots/en/04-base-protection.png" alt="GM WAF Base Protection and CVE Virtual Patches" />
+      <br /><sub><b>Baseline Protection &amp; CVE Patches</b> — 6 turn-key presets, 17 attack categories &amp; hot-reloadable CVE patches</sub>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
-      <img src="./docs/screenshots/09-audit.png" alt="Operations Audit Trail & Atomic Configuration Snapshots" />
-      <br /><sub><b>Audit Trail & Snapshots</b> — HMAC-SHA256 audit log & 50 atomic config snapshots</sub>
+      <img src="./docs/screenshots/en/05-http-headers.png" alt="GM WAF HTTP Security Headers" />
+      <br /><sub><b>HTTP Security Headers</b> — One-click hardening for X-Frame-Options, nosniff, Referrer-Policy &amp; Server hiding</sub>
     </td>
     <td width="50%" align="center">
-      <img src="./docs/screenshots/10-settings.png" alt="General Settings — Real IP, Custom Block Pages & Engine Status" />
-      <br /><sub><b>General Settings</b> — Real IP extraction, custom block/maintenance pages & Nginx status</sub>
+      <img src="./docs/screenshots/en/06-settings.png" alt="GM WAF General Settings and Paranoia Level" />
+      <br /><sub><b>General Settings &amp; Engine Status</b> — Real IP extraction, custom block pages, paranoia level &amp; Nginx status</sub>
     </td>
   </tr>
 </table>
